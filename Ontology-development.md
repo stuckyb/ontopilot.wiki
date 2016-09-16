@@ -2,7 +2,9 @@
 
 ## Overview
 
-PPO classes are defined in a set of CSV files in the directory `src/`, with names that match `src/*definitions.csv`.  Each file contains a table of PPO classes, where each row in the table contains the information needed to define a single PPO class.  These CSV files are, effectively, the "source code" that is used to compile the complete PPO.  The file `src/ppo-base.owl` contains the "base" PPO ontology, which is simply an empty ontology except for all imports from external ontologies.  The Jython program `bin/csv_to_owl.py` is used to compile the PPO by adding the PPO classes defined in the source CSV files to the empty ontology in `src/ppo-base.owl`.  This is most easily done by invoking `make` with the build target "ontology", which is also the default build target.
+Defining new terms is the heart of ontology development.  With ontobuilder, new ontology terms are defined in a set of CSV files in the directory `src/terms` in your project directory (assuming you are using the suggested project structure).  Each file contains a table of ontology terms, where each row in the table contains the information needed to define a single term.  These CSV files are, effectively, the "source code" that is used to compile the complete ontology.  The program `csv_to_owl.py`, which is part of the ontobuilder installation, will compile your ontology by adding the terms defined in the source CSV files to the empty base ontology in the directory `src` in your ontology project.
+
+If you began by copying the example project, your `src/terms` directory will already contain an example source CSV file, which is a good guide to help you get started.
 
 
 ## The format of the source CSV files
@@ -42,15 +44,17 @@ A logical definition for the PPO class, written using Manchester Syntax.  The an
 Whether to include the row in the compiled PPO.  If the value of this column is "Y" (or "Yes", "y", "yes", etc.), then the row will be ignored during compilation.  If the column contains any other values or is empty, the row will be included in the compiled ontology.
 
 
-## Compiling the PPO
+## Organizing your term descriptions
 
-To compile the PPO, you can run `csv_to_owl.py` directly, but it is easiest to just run `make`.  If you want to use `csv_to_owl.py`, run
+You can place all of your term definitions in a single CSV file, but ontobuilder allows you to use as many source CSV files as you like.  This makes it easy to group related terms together in multiple source files, which ultimately makes development easier as your ontology grows in size.
 
+
+## Telling ontobuilder about your source files
+
+Once you have created one or more CSV files with term definitions, you need to tell ontobuilder that you want it to use those files to build your ontology.  To do this, open your project's `Makefile` (this is the same file you customized when you [created your new ontology project](Creating-a-new-ontology-project)) in a text editor.  Set the value of the variable `termsfiles` to include your source CSV files.  Suppose, for example, that you have created two CSV source files defining ontology terms, called `base_terms.csv` and `application_terms.csv`.  Then, in the `Makefile`, you would define:
 ```
-$ bin/csv_to_owl.py -h
+termsfiles := base_terms.csv application_terms.csv
 ```
 
-to see documentation for the program's command-line interface.
-
-To use `make`, see the detailed instructions for [building the PPO](Building-the-PPO).
+Next, learn about how to [create import modules of terms from other ontologies](Managing-imports) for your new ontology.
 
