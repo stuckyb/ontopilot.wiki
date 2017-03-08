@@ -1,6 +1,6 @@
 ## Overview
 
-Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With ontobuilder, new ontology entities are defined in a set of tabular data files (e.g., spreadsheets) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, where each row in a table contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
+Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With ontobuilder, new ontology entities are defined in a set of tabular data files (spreadsheets, e.g.) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, and each table row contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
 
 All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, ontobuilder will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, an dbyou are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
 
@@ -62,4 +62,5 @@ termsfiles := base_terms.csv application_terms.csv
 ```
 
 Next, learn about how to [create import modules of terms from other ontologies](Managing-imports) for your new ontology.
+
 
