@@ -1,12 +1,8 @@
-# Installation
-
 ## Prerequisites
 
-To use ontobuilder, you need to first make sure that the following software is installed on your system.
+Ontobuilder is mostly self-contained and has few software installation dependencies.  The only required software is [Jython](http://www.jython.org/), so you will need to first make sure that you have [Jython installed on your computer](https://wiki.python.org/jython/InstallationInstructions).
 
-* [Jython](http://www.jython.org/).
-* [GNU make](https://www.gnu.org/software/make/) (other versions of make might not work).  Note that you need to have a modern release of make; at least version 4.0.  Recent GNU/Linux and Cygwin releases should work out of the box.  If you use OSX, you probably have a very old version of make, in which case you should use homebrew to install an up-to-date make (which will be called gmake).
-
+Although it is not required by ontobuilder, I recommend that you also install and use [Prot&eacute;g&eacute;](http://protege.stanford.edu/), a powerful GUI-based tool for working with ontologies.
 
 ## Installing ontobuilder
 
@@ -21,5 +17,5 @@ Or, you can download the [ontobuilder zip archive](https://github.com/stuckyb/on
 
 After installing ontobuilder, you can optionally set your search path to include ontobuilder's executable programs.  The ontobuilder executables are located in the directory `ontobuilder/bin`, so you will need to add this directory to your search path.  On all major PC operating systems (GNU/Linux, Windows, and OSX), the search path is controlled by the value of an environment variable called `PATH` that contains a list of directories; you will need to add `ontobuilder/bin` to this list.  So, for example, if you installed ontobuilder in the directory `/opt`, then you would add `/opt/ontobuilder/bin` to your search path.  If you are unsure about how to do this, see [these detailed instructions](https://www.java.com/en/download/help/path.xml) (if you use OSX, follow the directions for Solaris and Linux).
 
-Note that modifying your search path is completely optional.  If you choose not to add ontobuilder to your search path, then you will need to specify ontobuilder's location in the Makefile for your ontology project, which is discussed in [creating a new ontology project](Creating-a-new-ontology-project).
+Note that modifying your search path is completely optional, but if you choose not to add ontobuilder to your search path then you will need to specify the full path to ontobuilder's location every time you run ontobuilder.  This quickly gets annoying, so it is probably easiest to just to update your search path.
 
