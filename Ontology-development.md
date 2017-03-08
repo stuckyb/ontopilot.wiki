@@ -1,15 +1,20 @@
-# Ontology development
-
 ## Overview
 
-Defining new terms is the heart of ontology development.  With ontobuilder, new ontology terms are defined in a set of CSV files in the directory `src/terms` in your project directory (assuming you are using the suggested project structure).  Each file contains a table of ontology terms, where each row in the table contains the information needed to define a single term.  These CSV files are, effectively, the "source code" that is used to compile the complete ontology.  The program `csv_to_owl.py`, which is part of the ontobuilder installation, will compile your ontology by adding the terms defined in the source CSV files to the empty base ontology in the directory `src` in your ontology project.
+Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With ontobuilder, new ontology entities are defined in a set of tabular data files (e.g., spreadsheets) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, where each row in a table contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
 
-If you began by copying the example project, your `src/terms` directory will already contain an example source CSV file, which is a good guide to help you get started.
+All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, ontobuilder will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, an dbyou are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
 
+If you used ontobuilder's `init` command to create a new project, your `src/entities` folder will already contain three example source files, one each for classes, properties, and individuals.  These files are a good guide to help you get started.
 
-## The format of the source CSV files
+## Supported file types
 
-Each source CSV file must contain a table with 6 columns: "ID", "Label", "Parent class", "Text definition", "Formal definition", and "Ignore".  The source tables can also contain additional columns; they will simply be ignored when compiling the PPO.  Here is a short example of a valid source table.
+Ontobuilder seamlessly supports a variety of tabular data file formats, including plain-text [CSV](https://en.wikipedia.org/wiki/Comma-separated_values), [Open Document Format](http://opendocumentformat.org/) spreadsheets (the format used by [OpenOffice](https://www.openoffice.org/) and [LibreOffice](https://www.libreoffice.org/)), and Excel spreadsheets (both Excel 97-2003 .xls files and newer .xlsx files).
+
+So, which file format should you use?  The short answer is whatever suits you.  CSV files have the advantage of being a relatively simple, plain-text format that is supported by a wide variety of software tools, including spreadsheet software.  The biggeset drawback to CSV files is that they do not support any sort of text formatting and they do not support standard spreadsheet functionality such as formulas.  These features are often useful when developing ontology source files, in which case you need to use one of the full-fledged spreadsheet file formats.  If you decide to use spreadsheet files, consider using the ODF format (e.g., OpenOffice or LibreOffice).  ODF files do not depend on proprietary software and so can be edited and viewed by anyone with a computer and access to the Internet.  Plus, ODF files are supported by all recent versions of Excel, too.
+
+## The structure of the source files
+
+Each source file must contain a table with at least 2 columns: "ID" and "Type".  The source tables can also contain additional columns; they will simply be ignored when compiling the PPO.  Here is a short example of a valid source table.
 
 | ID  | Label | Parent class | Text definition | Formal definition | Ignore |
 | --- | ----- | ------------ | --------------- | ----------------- | :----: |
