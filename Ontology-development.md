@@ -10,11 +10,30 @@ If you used ontobuilder's `init` command to create a new project, your `src/enti
 
 Ontobuilder seamlessly supports a variety of tabular data file formats, including plain-text [CSV](https://en.wikipedia.org/wiki/Comma-separated_values), [Open Document Format](http://opendocumentformat.org/) spreadsheets (the format used by [OpenOffice](https://www.openoffice.org/) and [LibreOffice](https://www.libreoffice.org/)), and Excel spreadsheets (both Excel 97-2003 .xls files and newer .xlsx files).
 
-So, which file format should you use?  The short answer is whatever suits you.  CSV files have the advantage of being a relatively simple, plain-text format that is supported by a wide variety of software tools, including spreadsheet software.  The biggeset drawback to CSV files is that they do not support any sort of text formatting and they do not support standard spreadsheet functionality such as formulas.  These features are often useful when developing ontology source files, in which case you need to use one of the full-fledged spreadsheet file formats.  If you decide to use spreadsheet files, consider using the ODF format (e.g., OpenOffice or LibreOffice).  ODF files do not depend on proprietary software and so can be edited and viewed by anyone with a computer and access to the Internet.  Plus, ODF files are supported by all recent versions of Excel, too.
+Which file format should you use?  The short answer is whatever suits you.  CSV files have the advantage of being a relatively simple, plain-text format that is supported by a wide variety of software tools, including spreadsheet software, and they work very nicely with version control systems such as git.  The biggeset drawback to CSV files is that they do not support any sort of text formatting and they do not support standard spreadsheet functionality such as formulas.  These features are often useful when developing ontology source files, in which case you need to use one of the full-fledged spreadsheet file formats.  If you decide to use spreadsheet files, consider using the ODF format (e.g., OpenOffice or LibreOffice).  ODF files do not depend on proprietary software and so can be edited and viewed by anyone with a computer and access to the Internet.  Plus, ODF files are supported by all recent versions of Excel, too.
 
 ## The structure of the source files
 
-Each source file must contain a table with at least 2 columns: "ID" and "Type".  The source tables can also contain additional columns; they will simply be ignored when compiling the PPO.  Here is a short example of a valid source table.
+Each source file should contain a table with rows that describe the new entities to create for the ontology.  If you use spreadsheet files as your source files, you can define multiple tables in a single source file by placing each table in a separate sheet.  All input tables must include at least two columns: "ID" and "Type".  "ID" provides the identifer for each entity in the ontology, and "Type" indicates what kind of OWL entity to define (e.g., a class, object property, etc.).  Although those are the only required columns, they are not very useful by themselves, and ontobuilder recognizes many other column names that provide additional information about the entities in an ontology.  Some of these column names apply to all entity types, while others apply only to specific entity types.
+
+Next, all supported column names are documented in detail.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
+
+### Table column names for all ontology entities
+
+These columns apply to all OWL ontology entities.
+
+|Column&nbsp;name|Description|
+|:---------:|:----------|
+|*ID*|The identifier to use for a new ontology entity.  This can be specified as a full IRI (e.g., "http://purl.obolibrary.org/obo/BFO_0000002"), a prefix IRI (e.g., "obo:BFO_0000002", assuming the prefix "obo" is defined to mean "http://purl.obolibrary.org/obo/"), or an OBO ID (e.g., "BFO:0000002").|
+|*Type*|What kind of OWL ontology entity to create.  Supported values are "Class", "Object property", "Data property", "Annotation property", or "Individual".  Values are not case sensitive and spaces are optional, so "Data property", "data property", and "DataProperty" all mean the same thing.|
+|*Label*|The label to use for the entity.  (This is the value of the rdfs:label annotation).|
+|*Text&nbsp;definition*|A human-readable definition for the entity.|
+|*Comments*|Human-readable comments about the entity.|
+|*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.|
+
+### Column names for OWL classes
+
+The source tables can also contain additional columns; they will simply be ignored when compiling the PPO.  Here is a short example of a valid source table.
 
 | ID  | Label | Parent class | Text definition | Formal definition | Ignore |
 | --- | ----- | ------------ | --------------- | ----------------- | :----: |
@@ -62,5 +81,4 @@ termsfiles := base_terms.csv application_terms.csv
 ```
 
 Next, learn about how to [create import modules of terms from other ontologies](Managing-imports) for your new ontology.
-
 
