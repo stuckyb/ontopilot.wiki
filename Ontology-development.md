@@ -29,7 +29,7 @@ These columns apply to all OWL ontology entities.
 |*Label*|The label to use for the entity.|
 |*Text&nbsp;definition*|A human-readable definition for the entity.  Class labels in definition strings can be automatically expanded so that the OBO ID for the term is included in the definition.  To enable this, place the class label(s) inside braces (`{` and `}`).  For example, suppose our ontology uses terms from the Plant Ontology.  If a definition contains the text "A {whole plant} that...", it will automatically be converted to "A whole plant (PO:0000003) that...".|
 |*Comments*|Human-readable comments about the entity.|
-|*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.  For example: 'editor note' "This is the annotation text." adds an annotation for the IAO annotation property 'editor note' (IAO:0000116).|
+|*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.  For example: `'editor note' "This is the annotation text."` adds an annotation for the IAO annotation property 'editor note' (IAO:0000116).|
 |*Ignore*|If the value of this field is "true", "yes", "t", or "y" (not case sensitive), then the row will be ignored by ontobuilder when compiling the ontology.  This provides a way to "comment out" one or more rows in a source file if, for whatever reason, you don't want them included in the ontology.|
 
 ### Column names for classes
