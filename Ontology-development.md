@@ -18,22 +18,50 @@ Each source file should contain a table with rows that describe the new entities
 
 Next, all supported column names are documented in detail.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
 
-### Table column names for all ontology entities
+### Column names for all ontology entities
 
 These columns apply to all OWL ontology entities.
 
 |Column&nbsp;name|Description|
 |:---------:|:----------|
 |*ID*|The identifier to use for a new ontology entity.  This can be specified as a full IRI (e.g., "http://purl.obolibrary.org/obo/BFO_0000002"), a prefix IRI (e.g., "obo:BFO_0000002", assuming the prefix "obo" is defined to mean "http://purl.obolibrary.org/obo/"), or an OBO ID (e.g., "BFO:0000002").|
-|*Type*|What kind of OWL ontology entity to create.  Supported values are "Class", "Object property", "Data property", "Annotation property", or "Individual".  Values are not case sensitive and spaces are optional, so "Data property", "data property", and "DataProperty" all mean the same thing.|
-|*Label*|The label to use for the entity.  (This is the value of the rdfs:label annotation).|
-|*Text&nbsp;definition*|A human-readable definition for the entity.|
+|*Type*|The kind of OWL ontology entity to create.  Supported values are "Class", "Object property", "Data property", "Annotation property", or "Individual".  Values are not case sensitive and spaces are optional, so "Data property", "data property", and "DataProperty" all mean the same thing.|
+|*Label*|The label to use for the entity.|
+|*Text&nbsp;definition*|A human-readable definition for the entity.  Class labels in definition strings can be automatically expanded so that the OBO ID for the term is included in the definition.  To enable this, place the class label(s) inside braces (`{` and `}`).  For example, suppose our ontology uses terms from the Plant Ontology.  If a definition contains the text "A {whole plant} that...", it will automatically be converted to "A whole plant (PO:0000003) that...".|
 |*Comments*|Human-readable comments about the entity.|
-|*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.|
+|*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.  For example: 'editor note' "This is the annotation text." adds an annotation for the IAO annotation property 'editor note' (IAO:0000116).|
+|*Ignore*|If the value of this field is "true", "yes", "t", or "y" (not case sensitive), then the row will be ignored by ontobuilder when compiling the ontology.  This provides a way to "comment out" one or more rows in a source file if, for whatever reason, you don't want them included in the ontology.|
 
-### Column names for OWL classes
+### Column names for classes
 
-The source tables can also contain additional columns; they will simply be ignored when compiling the PPO.  Here is a short example of a valid source table.
+These column names apply only to OWL classes.
+
+|Column&nbsp;name|Description|
+|:---------:|:----------|
+|*Parent*|Parent classes for the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Subclass of*|Same as *Parent*.|
+|*Equivalent to*|Classes that are equivalent to the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Disjoint with*|Classes that are disjoint with the new class, meaning they have no members in common.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+
+### Column names for object properties.
+
+These column names apply only to OWL object properties.
+
+### Column names for data properties.
+
+These column names apply only to OWL data properties.
+
+### Column names for annotation properties.
+
+These column names apply only to OWL object properties.
+
+### Column names for individuals.
+
+These column names apply only to OWL named individuals (that is, instances of classes).
+
+In addition to the columns described above, source tables can also contain any number of additional columns; these will simply be ignored by ontobuilder.  Extra columns can be useful for a variety of reasons, such as writing developers' comments or notes.
+
+Here is a short example of a valid source table.
 
 | ID  | Label | Parent class | Text definition | Formal definition | Ignore |
 | --- | ----- | ------------ | --------------- | ----------------- | :----: |
@@ -41,44 +69,22 @@ The source tables can also contain additional columns; they will simply be ignor
 | PPO:0000001 | whole plant phenological stage | 'plant phenological stage' (PPO:0000000) | A {plant phenological stage} that has as participant exactly one {whole plant}. | 'plant phenological stage' THAT 'has participant' EXACTLY 1 'whole plant' | |
 | PPO:? | experimental class | | A PPO class that is in development. | | Y |
 
-Below, each column in the table is documented in detail; "required" indicates that for a given row, a value for this column must be provided, while "optional" indicates that the table cell may be empty.
-
-### ID (**required**)
-
-The OBO ID for the PPO term.
-
-### Label (**required**)
-
-A string value for the `rdfs:label` property.
-
-### Parent class (**required**)
-
-The parent class of the PPO term.  This can be specified as either a class label, an OBO ID, or both.  Class labels should be contained in single quotes.  If both a label and an ID are provided, they should be in the format `'class label' (OBO_ID)`.
-
-### Text definition (**optional**)
-
-A string value for the IAO "definition" property (IAO:0000115).  During compilation, class labels in definition strings can be automatically expanded so that the OBO ID for the term is included in the definition.  To enable this, place the class label(s) inside braces (`{` and `}`).  For example, if a definition contains the text "A {whole plant} that...", it will be converted to "A whole plant (PO:0000003) that...".
-
-### Formal definition (**optional**)
-
-A logical definition for the PPO class, written using Manchester Syntax.  The anonymous class defined by the Manchester Syntax definition will be linked to the new PPO class by an equivalency axiom.
-
-### Ignore (**optional**)
-
-Whether to include the row in the compiled PPO.  If the value of this column is "Y" (or "Yes", "y", "yes", etc.), then the row will be ignored during compilation.  If the column contains any other values or is empty, the row will be included in the compiled ontology.
-
+## Custom annotation columns
 
 ## Organizing your term descriptions
 
-You can place all of your term definitions in a single CSV file, but ontobuilder allows you to use as many source CSV files as you like.  This makes it easy to group related terms together in multiple source files, which ultimately makes development easier as your ontology grows in size.
-
+You can place all of your entity descriptions in a single source file, but ontobuilder allows you to use as many source files as you like.  This makes it easy to group related entities together in multiple source files, which ultimately makes development easier as your ontology grows in size.  For example, you might have one or more source files for classes, another for properties, and another for individuals.
 
 ## Telling ontobuilder about your source files
 
-Once you have created one or more CSV files with term definitions, you need to tell ontobuilder that you want it to use those files to build your ontology.  To do this, open your project's `Makefile` (this is the same file you customized when you [created your new ontology project](Creating-a-new-ontology-project)) in a text editor.  Set the value of the variable `termsfiles` to include your source CSV files.  Suppose, for example, that you have created two CSV source files defining ontology terms, called `base_terms.csv` and `application_terms.csv`.  Then, in the `Makefile`, you would define:
+Once you have created one or more source files with entity descriptions, you need to tell ontobuilder that you want it to use those files to build your ontology.  To do this, open your project's configuration file in a text editor.  This file will be called `project.conf` if you used ontobuilder's default folder structure (see [creating a new ontology project](Creating-a-new-ontology-project)).  Set the value of the variable `entity_sourcefiles` to include your source files.  Suppose, for example, that you have two source files defining ontology classes, called `demo_base_classes.ods` and `demo_application_classes.ods`.  Then, in the configuration file, you would define:
 ```
-termsfiles := base_terms.csv application_terms.csv
+entity_sourcefiles := demo_base_classes.ods demo_application_classes.ods
+```
+You can also use shell-style wildcards to specify source file names, so the example above could have been wrtten as :
+```
+entity_sourcefiles := demo_*_classes.ods
 ```
 
-Next, learn about how to [create import modules of terms from other ontologies](Managing-imports) for your new ontology.
+Next, learn about how to [import entities from other ontologies](Managing-imports) for use in your new ontology.
 
