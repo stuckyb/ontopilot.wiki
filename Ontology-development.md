@@ -37,7 +37,7 @@ These columns apply to all OWL ontology entities.
 These column names apply only to OWL classes.
 
 |Column&nbsp;name|Description|
-|:---------:|:----------|
+|:--------------:|:----------|
 |*Parent*|Parent classes for the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Subclass of*|Same as *Parent*.|
 |*Equivalent to*|Classes that are equivalent to the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
@@ -45,7 +45,16 @@ These column names apply only to OWL classes.
 
 ### Column names for object properties.
 
-These column names apply only to OWL object properties.
+These column names apply only to OWL object properties.  Object properties define relationships between instances of ontology classes.
+
+|Column&nbsp;name|Description|
+|:--------------:|:----------|
+|*Parent*|Parent object properties for the new object property.|
+|*Domain*|The domain of the new property; that is, which classes can serve as `subject` in assertions of the form `subject new_object_property object`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Range*|The range of the new property; that is, which classes can serve as `object` in assertions of the form `subject new_object_property object`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Inverse*|Properties that are inverses of the new object property.|
+|*Disjoint with*|Properties with which the new object property is disjoint.|
+|*Characteristics*|A comma-separated list of characteristics of the new object property.  The list can include any of: `functional`, `inverse functional`, `reflexive`, `irreflexive`, `symmetric`, `asymmetric`, or `transitive`.|
 
 ### Column names for data properties.
 
