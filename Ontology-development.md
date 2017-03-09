@@ -79,11 +79,11 @@ You can place all of your entity descriptions in a single source file, but ontob
 
 Once you have created one or more source files with entity descriptions, you need to tell ontobuilder that you want it to use those files to build your ontology.  To do this, open your project's configuration file in a text editor.  This file will be called `project.conf` if you used ontobuilder's default folder structure (see [creating a new ontology project](Creating-a-new-ontology-project)).  Set the value of the variable `entity_sourcefiles` to include your source files.  Suppose, for example, that you have two source files defining ontology classes, called `demo_base_classes.ods` and `demo_application_classes.ods`.  Then, in the configuration file, you would define:
 ```
-entity_sourcefiles := demo_base_classes.ods demo_application_classes.ods
+entity_sourcefiles = demo_base_classes.ods demo_application_classes.ods
 ```
 You can also use shell-style wildcards to specify source file names, so the example above could have been wrtten as :
 ```
-entity_sourcefiles := demo_*_classes.ods
+entity_sourcefiles = demo_*_classes.ods
 ```
 
 Next, learn about how to [import entities from other ontologies](Managing-imports) for use in your new ontology.
