@@ -19,17 +19,17 @@ When you run the `init` command, OntoPilot turns the current directory into a co
 Let's take a closer look at the contents of an ontology project.  Assuming you followed the example commands in the previous section, the contents of the `demo` project folder will look like this.
 
 ```
-demo
-├── imports
-├── ontology
+demo/
+├── imports/
+├── ontology/
 ├── project.conf
-└── src
+└── src/
     ├── demo-base.owl
-    ├── entities
+    ├── entities/
     │   ├── demo_classes.csv
     │   ├── demo_individuals.csv
     │   └── demo_properties.csv
-    └── imports
+    └── imports/
         ├── bfo_demo_terms.csv
         └── imported_ontologies.csv
 ```
