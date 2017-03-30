@@ -132,8 +132,6 @@ And here is an example source table that defines properties, also taken from the
 |DataProperty|PPO:0001001||upper count|A relationship between a {measurement datum} and the inclusive upper endpoint of a non-negative integer range that contains the datum's value.|'measurement datum'|xsd:nonNegativeInteger||
 |DataProperty|PPO:0001002||lower percent|A relationship between a {measurement datum} and the inclusive lower endpoint of a real number range within [0.0,1.0] that contains the datum's value.|'measurement datum'|xsd:float[>= 0, <= 1.0]||
 |DataProperty|PPO:0001003||upper percent|A relationship between a {measurement datum} and the inclusive upper endpoint of a real number range within [0.0,1.0] that contains the datum's value.|'measurement datum'|xsd:float[>= 0, <= 1.0]||
-|AnnotationProperty|PPO:0001004|'alternative term'|USA-NPN term|The NPN phenophase name that means the same thing as the PPO phenological stage name.||||
-|AnnotationProperty|PPO:0001005|'alternative term'|BBCH code|The BBCH code that means the same thing as the PPO phenological stage name.||||
 |ObjectProperty|PPO:0001006|IAO:'is about'|quality measurement of|Relates an {IAO:'measurement datum'} to a {PATO:'quality'}.|'measurement datum'|PATO:'quality'|'has quality measurement'|
 |ObjectProperty|PPO:0001007||has quality measurement|Relates a {PATO:'quality'} to an {IAO:'measurement datum'}.|PATO:'quality'|'measurement datum'||
 
