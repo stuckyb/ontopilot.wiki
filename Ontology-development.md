@@ -1,10 +1,10 @@
 ## Overview
 
-Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With ontobuilder, new ontology entities are defined in a set of tabular data files (spreadsheets, e.g.) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, and each table row contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
+Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With OntoPilot, new ontology entities are defined in a set of tabular data files (spreadsheets, e.g.) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, and each table row contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
 
-All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, ontobuilder will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, and you are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
+All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, OntoPilot will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, and you are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
 
-If you used ontobuilder's `init` command to create a new project, your `src/entities` folder will already contain three example source files, one each for classes, properties, and individuals.  These files are a good guide to help you get started.
+If you used OntoPilot's `init` command to create a new project, your `src/entities` folder will already contain three example source files, one each for classes, properties, and individuals.  These files are a good guide to help you get started.
 
 ## Supported file types
 
@@ -14,7 +14,7 @@ Which file format should you use?  The short answer is whatever suits you.  CSV 
 
 ## The structure of the source files
 
-Each source file should contain a table with rows that describe the new entities to create for the ontology.  If you use spreadsheet files as your source files, you can define multiple tables in a single source file by placing each table in a separate sheet.  All input tables must include at least two columns: "ID" and "Type".  "ID" provides the identifer for each entity in the ontology, and "Type" indicates what kind of OWL entity to define (e.g., a class, object property, etc.).  Although those are the only required columns, they are not very useful by themselves, and ontobuilder recognizes many other column names that provide additional information about the entities in an ontology.  Some of these column names apply to all entity types, while others apply only to specific entity types.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
+Each source file should contain a table with rows that describe the new entities to create for the ontology.  If you use spreadsheet files as your source files, you can define multiple tables in a single source file by placing each table in a separate sheet.  All input tables must include at least two columns: "ID" and "Type".  "ID" provides the identifer for each entity in the ontology, and "Type" indicates what kind of OWL entity to define (e.g., a class, object property, etc.).  Although those are the only required columns, they are not very useful by themselves, and OntoPilot recognizes many other column names that provide additional information about the entities in an ontology.  Some of these column names apply to all entity types, while others apply only to specific entity types.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
 
 ### Column names for all ontology entities
 
@@ -28,7 +28,7 @@ These columns apply to all OWL ontology entities.
 |*Text&nbsp;definition*|A human-readable definition for the entity.  Class labels in definition strings can be automatically expanded so that the OBO ID for the term is included in the definition.  To enable this, place the class label(s) inside braces (`{` and `}`).  For example, suppose our ontology uses terms from the Plant Ontology.  If a definition contains the text "A {whole plant} that...", it will automatically be converted to "A whole plant (PO:0000003) that...".|
 |*Comments*|Human-readable comments about the entity.|
 |*Annotations*|Additional annotations for the entity.  These should be of the form annotation_property_ID "annotation text".  Multiple annotations are separated by semicolons.  For example: `'editor note' "This is the annotation text."` adds an annotation for the IAO annotation property 'editor note' (IAO:0000116).|
-|*Ignore*|If the value of this field is "true", "yes", "t", or "y" (not case sensitive), then the row will be ignored by ontobuilder when compiling the ontology.  This provides a way to "comment out" one or more rows in a source file if, for whatever reason, you don't want them included in the ontology.|
+|*Ignore*|If the value of this field is "true", "yes", "t", or "y" (not case sensitive), then the row will be ignored by OntoPilot when compiling the ontology.  This provides a way to "comment out" one or more rows in a source file if, for whatever reason, you don't want them included in the ontology.|
 
 ### Column names for classes
 
@@ -89,36 +89,69 @@ These column names apply only to OWL named individuals (that is, instances of cl
 
 This table lists all column names recognized by OntoPilot and indicates to which OWL entity types they apply.
 
-|Column&nbsp;name|Class|Object property|Data property|Annotation property|Individual|
-|----------------|-----|---------------|-------------|-------------------|----------|
+||Class|Object property|Data property|Annotation property|Individual|
+|:----|:----:|:----:|:----:|:----:|:----:|
+|*Annotations*|X|X|X|X|X|
+|*Comments*|X|X|X|X|X|
+|*ID*|X|X|X|X|X|
+|*Ignore*|X|X|X|X|X|
+|*Label*|X|X|X|X|X|
+|*Text&nbsp;definition*|X|X|X|X|X|
+|*Type*|X|X|X|X|X|
+|*Parent*|X|X|X|X||
+|*Disjoint with*|X|X|X|||
+|*Subclass of*|X|||||
+|*Superclass of*|X|||||
+|*Equivalent to*|X|||||
+|*Characteristics*||X|X|||
+|*Domain*||X|X|||
+|*Range*||X|X|||
+|*Inverse*||X||||
+|*Data facts*|||||X|
+|*Instance of*|||||X|
+|*Relations*|||||X|
 
-In addition to the columns described above, source tables can also contain any number of additional columns; these will simply be ignored by ontobuilder.  Extra columns can be useful for a variety of reasons, such as writing developers' comments or notes.
+In addition to the columns described above, source tables can also contain any number of additional columns; these will simply be ignored by OntoPilot.  Extra columns can be useful for a variety of reasons, such as writing developers' comments or notes.
 
-## Example table
+## Example tables
 
-Here is a short example of a valid source table, taken from the [Plant Phenology Ontology](https://github.com/PlantPhenoOntology/PPO) sources.
+Here is a short example of a valid source table, taken from the [Plant Phenology Ontology](https://github.com/PlantPhenoOntology/PPO).
 
-| ID  | Label | Parent class | Text definition | Formal definition | Ignore |
-| --- | ----- | ------------ | --------------- | ----------------- | :----: |
-| PPO:0000000 | plant phenological stage | 'spatiotemporal region' (BFO:0000011) | A {spatiotemporal region} that encompasses some part of the life of a plant part, a {whole plant}, or a population of whole plants and is part of a {plant growth cycle}. | | |
-| PPO:0000001 | whole plant phenological stage | 'plant phenological stage' (PPO:0000000) | A {plant phenological stage} that has as participant exactly one {whole plant}. | 'plant phenological stage' THAT 'has participant' EXACTLY 1 'whole plant' | |
-| PPO:? | experimental class | | A PPO class that is in development. | | Y |
+|Type|ID|Label|Parent|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Text&nbsp;definition&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Comments|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Subclass&nbsp;of&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+|:----:|:----:|:----:|:----:|:----|:----|:----|
+|Class|PPO:0002000|phenology observing process|BCO:'observing process'|An {observing process} that has as input a {whole plant} and has as output a {measurement datum} that {is about} some {plant phenological trait}.||"'observing process' AND ('has_specified_input' SOME 'whole plant') AND ('has_specified_output' SOME ('measurement datum' THAT 'quality measurement of' SOME 'plant phenological trait'))"|
+|Class|PPO:0002001|plant phenological trait|PATO:'quality'|A {PATO:'quality'} of a {whole plant} that indicates whether the plant is participating in one or more plant phenological stages {$plant phenological stage}.|||
+|Class|PPO:0002002|plant structure presence|'plant phenological trait'|A {plant phenological trait} that is measured by the number of some {plant structure} that are part of a {whole plant}.|The number can be 0 or more.||
+|Class|PPO:0002003|abscised plant structure presence|'plant phenological trait'|A {plant phenological trait} that is measured by the number of some {plant structure} that a {whole plant} has abscised or that have been removed from a {whole plant}.|The number can be 0 or more.||
+
+And here is an example source table that defines properties, also taken from the [Plant Phenology Ontology](https://github.com/PlantPhenoOntology/PPO).
+
+|Type|ID|Parent|Label|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Text&nbsp;definition&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Domain|Range|Inverse|
+|:----:|:----:|:----:|:----:|:----|:----:|:----:|:----:|
+|DataProperty|PPO:0001000||lower count|A relationship between a {measurement datum} and the inclusive lower endpoint of a non-negative integer range that contains the datum's value.|'measurement datum'|xsd:nonNegativeInteger||
+|DataProperty|PPO:0001001||upper count|A relationship between a {measurement datum} and the inclusive upper endpoint of a non-negative integer range that contains the datum's value.|'measurement datum'|xsd:nonNegativeInteger||
+|DataProperty|PPO:0001002||lower percent|A relationship between a {measurement datum} and the inclusive lower endpoint of a real number range within [0.0,1.0] that contains the datum's value.|'measurement datum'|xsd:float[>= 0, <= 1.0]||
+|DataProperty|PPO:0001003||upper percent|A relationship between a {measurement datum} and the inclusive upper endpoint of a real number range within [0.0,1.0] that contains the datum's value.|'measurement datum'|xsd:float[>= 0, <= 1.0]||
+|AnnotationProperty|PPO:0001004|'alternative term'|USA-NPN term|The NPN phenophase name that means the same thing as the PPO phenological stage name.||||
+|AnnotationProperty|PPO:0001005|'alternative term'|BBCH code|The BBCH code that means the same thing as the PPO phenological stage name.||||
+|ObjectProperty|PPO:0001006|IAO:'is about'|quality measurement of|Relates an {IAO:'measurement datum'} to a {PATO:'quality'}.|'measurement datum'|PATO:'quality'|'has quality measurement'|
+|ObjectProperty|PPO:0001007||has quality measurement|Relates a {PATO:'quality'} to an {IAO:'measurement datum'}.|PATO:'quality'|'measurement datum'||
 
 ## Custom annotation columns
 
 ## Organizing your term descriptions
 
-You can place all of your entity descriptions in a single source file, but ontobuilder allows you to use as many source files as you like.  This makes it easy to group related entities together in multiple source files, which ultimately makes development easier as your ontology grows in size.  For example, you might have one or more source files for classes, another for properties, and another for individuals.
+You can place all of your entity descriptions in a single source file, but OntoPilot allows you to use as many source files as you like.  This makes it easy to group related entities together in multiple source files, which ultimately makes development easier as your ontology grows in size.  For example, you might have one or more source files for classes, another for properties, and another for individuals.
 
-## Telling ontobuilder about your source files
+## Telling OntoPilot about your source files
 
-Once you have created one or more source files with entity descriptions, you need to tell ontobuilder that you want it to use those files to build your ontology.  To do this, open your project's configuration file in a text editor.  This file will be called `project.conf` if you used ontobuilder's default folder structure (see [creating a new ontology project](Creating-a-new-ontology-project)).  Set the value of the variable `entity_sourcefiles` to include your source files.  Suppose, for example, that you have two source files defining ontology classes, called `demo_base_classes.ods` and `demo_application_classes.ods`.  Then, in the configuration file, you would define:
+Once you have created one or more source files with entity descriptions, you need to tell OntoPilot that you want it to use those files to build your ontology.  To do this, open your project's configuration file in a text editor.  This file will be called `project.conf` if you used OntoPilot's default folder structure (see [creating a new ontology project](Creating-a-new-ontology-project)).  Set the value of the variable `entity_sourcefiles` to include your source files.  Suppose, for example, that you have two source files defining ontology classes, called `demo_base_classes.ods` and `demo_application_classes.ods`.  Then, in the configuration file, you would define:
 ```
 entity_sourcefiles = demo_base_classes.ods demo_application_classes.ods
 ```
 You can also use shell-style wildcards to specify source file names, so the example above could have been wrtten as :
 ```
-entity_sourcefiles = demo_*_classes.ods
+entity_sourcefiles = demo*classes.ods
 ```
 
 Next, learn about how to [import entities from other ontologies](Managing-imports) for use in your new ontology.
