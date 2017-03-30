@@ -14,9 +14,7 @@ Which file format should you use?  The short answer is whatever suits you.  CSV 
 
 ## The structure of the source files
 
-Each source file should contain a table with rows that describe the new entities to create for the ontology.  If you use spreadsheet files as your source files, you can define multiple tables in a single source file by placing each table in a separate sheet.  All input tables must include at least two columns: "ID" and "Type".  "ID" provides the identifer for each entity in the ontology, and "Type" indicates what kind of OWL entity to define (e.g., a class, object property, etc.).  Although those are the only required columns, they are not very useful by themselves, and ontobuilder recognizes many other column names that provide additional information about the entities in an ontology.  Some of these column names apply to all entity types, while others apply only to specific entity types.
-
-Next, all supported column names are documented in detail.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
+Each source file should contain a table with rows that describe the new entities to create for the ontology.  If you use spreadsheet files as your source files, you can define multiple tables in a single source file by placing each table in a separate sheet.  All input tables must include at least two columns: "ID" and "Type".  "ID" provides the identifer for each entity in the ontology, and "Type" indicates what kind of OWL entity to define (e.g., a class, object property, etc.).  Although those are the only required columns, they are not very useful by themselves, and ontobuilder recognizes many other column names that provide additional information about the entities in an ontology.  Some of these column names apply to all entity types, while others apply only to specific entity types.  Note that column names are not case sensitive (e.g., "Type", "type", or "TYPE" are all fine).
 
 ### Column names for all ontology entities
 
@@ -34,18 +32,19 @@ These columns apply to all OWL ontology entities.
 
 ### Column names for classes
 
-These column names apply only to OWL classes.
+These column names apply to OWL classes.
 
 |Column&nbsp;name|Description|
 |:--------------:|:----------|
-|*Parent*|Parent classes for the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Parent*|Parent classes (superclasses) for the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Subclass of*|Same as *Parent*.|
+|*Superclass of*|Child classes (subclasses) of the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Equivalent to*|Classes that are equivalent to the new class.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Disjoint with*|Classes that are disjoint with the new class, meaning they have no members in common.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 
 ### Column names for object properties.
 
-These column names apply only to OWL object properties.  Object properties define relationships between instances of ontology classes.
+These column names apply to OWL object properties.  Object properties define relationships between instances of ontology classes.
 
 |Column&nbsp;name|Description|
 |:--------------:|:----------|
@@ -58,19 +57,46 @@ These column names apply only to OWL object properties.  Object properties defin
 
 ### Column names for data properties.
 
-These column names apply only to OWL data properties.
+These column names apply to OWL data properties.  Data properties (also called "datatype properties") define relationships between instances of ontology classes and literal data values, such as numbers and strings.
+
+|Column&nbsp;name|Description|
+|:--------------:|:----------|
+|*Parent*|Parent data properties for the new data property.|
+|*Domain*|The domain of the new property; that is, which classes can serve as `subject` in assertions of the form `subject new_data_property data_literal`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
+|*Range*|The range of the new property; that is, which values can serve as `data_literal` in assertions of the form `subject new_data_property data_literal`.  Can be either a basic data type (e.g., `xsd:integer`) or a more complicated data range specification (e.g., `xsd:integer[>10]`).  Data ranges should be written in Manchester Syntax.|
+|*Disjoint with*|Properties with which the new data property is disjoint.|
+|*Characteristics*|Characteristics of the new object property.  The only characteristic that OWL 2 defines for data properties is `functional`.|
 
 ### Column names for annotation properties.
 
-These column names apply only to OWL object properties.
+These column names apply to OWL annotation properties.  Annotation properties are used to provide meta-information about the entities in an OWL ontology, such as labels and human-readable definitions.
+
+|Column&nbsp;name|Description|
+|:--------------:|:----------|
+|*Parent*|Parent annotation properties for the new annotation property.|
 
 ### Column names for individuals.
 
 These column names apply only to OWL named individuals (that is, instances of classes).
 
+|Column&nbsp;name|Description|
+|:--------------:|:----------|
+|*Instance of*|The class or classes of which this individual is an instance.|
+|*Relations*|Relationships between this individual and other individuals.  These relationships are known as "object property assertions" or "object property facts".  They should be written in the form `object_property_ID object_ID`, which means that the individual defined in the current table row is related to the individual `object_ID` by the property `object_property_ID`.  The word `not` can be added at the beginning of a relationship statement to indicate an individual is *not* related to another individual by the specified property.  This is known as a "negative object property assertion".|
+|*Data facts*|Relationships between this individual and literal data values.  These relationships are known as "data property assertions" or "data property facts".  They should be written in the form `data_property_ID data_literal`, which means that the individual defined in the current table row is related to the data value `data_literal` by the property `data_property_ID`.  The word `not` can be added at the beginning of a relationship statement to indicate an individual is *not* related to a data value by the specified property.  This is known as a "negative data property assertion".|
+
+### Summary
+
+This table lists all column names recognized by OntoPilot and indicates to which OWL entity types they apply.
+
+|Column&nbsp;name|Class|Object property|Data property|Annotation property|Individual|
+|----------------|-----|---------------|-------------|-------------------|----------|
+
 In addition to the columns described above, source tables can also contain any number of additional columns; these will simply be ignored by ontobuilder.  Extra columns can be useful for a variety of reasons, such as writing developers' comments or notes.
 
-Here is a short example of a valid source table.
+## Example table
+
+Here is a short example of a valid source table, taken from the [Plant Phenology Ontology](https://github.com/PlantPhenoOntology/PPO) sources.
 
 | ID  | Label | Parent class | Text definition | Formal definition | Ignore |
 | --- | ----- | ------------ | --------------- | ----------------- | :----: |
