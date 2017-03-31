@@ -17,10 +17,10 @@ When you build your ontology, OntoPilot will read the ontology-specific CSV file
 
 ### Top-level imports file
 
-This file is called `imported_ontologies.csv` by default.  This file contains three columns and should mostly be self-explanatory:
+This file is called `imported_ontologies.csv` by default.  Each row in the file specifies one external ontology from which an import module should be extracted.
 
 |Column&nbsp;name|Description|
-|:--------------|:----------|
+|--------------|----------|
 |*Name*|The name of the external ontology; this can be any character string.|
 |*IRI*|The location of the ontology; this must be a functional HTTP URL.|
 |*Entities file*|The name of the CSV or spreadsheet file containing the entities to import from the external ontology.|
@@ -32,7 +32,7 @@ This file is called `imported_ontologies.csv` by default.  This file contains th
 These files list the terms to import from a single external source ontology.
 
 |Column&nbsp;name|Description|
-|:--------------|:----------|
+|--------------|----------|
 |*ID*|The identifer of an entity to import.  This can be specified as a label (e.g., `'whole plant'` or `PO:'whole plant'`), a full IRI (e.g., `http//purl.obolibrary.org/obo/BFO_0000002`), a prefix IRI (e.g., `obo:BFO_0000002`, assuming the prefix `obo` is defined to mean `http://purl.obolibrary.org/obo/`), or an OBO ID (e.g., `BFO:0000002`).|
 |*Method*|The method (algorithm) to use when constructing an import module.  This must be one of either `locality` or `single`.  If this column is missing or no value is provided, `locality` is used by default.  For more information about these methods, see the section "Module extraction methods" below.|
 |*Related entities*|Whether to retrieve entities that are related to the target entity for inclusion in the import module.  This can either be empty, in which case no related entities are explicitly retrieved, or it can be a comma-separated list of one or more of the following values: `ancestors`, `descendants`, `equivalents`, `disjoints`, `domains`, `ranges`, `inverses`, `types`, or `property assertions`.  For more information, see "Retrieving related entities", below.|
@@ -57,7 +57,7 @@ As an example of an ontology-specific entities file, here are the contents of `o
 |--|:----:|:-----:|----------------|
 |OBI:'has_specified_input'|single||ancestors, inverses, domains, ranges|
 |OBI:'has_specified_output'|single||ancestors, inverses, domains, ranges|
-|BFO:'quality'|single|Y||
+|BFO:'quality'||Y||
 
 And for an example of an ontology-specific entities file that uses a different module building algorithm, here are the contents of `bfo_ppo_terms.csv`.
 
