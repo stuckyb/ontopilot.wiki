@@ -10,8 +10,7 @@ The files in the directory `src/imports` in your ontology project directory defi
 2. Create a CSV file or spreadsheet file to contain terms from the external ontology.  The name of this file must correspond to the file name given in `imported_ontologies.csv` (see details below).
 3. Add the terms to import from the external ontology to the new CSV or spreadsheet file.
 
-When you build your ontology, OntoPilot will read the ontology-specific CSV files and use them, along with OWLTools, to generate syntactic locality import modules for each source ontology, using the STAR method implemented by the OWL API's [SyntacticLocalityModuleExtractor](http://owlapi.sourceforge.net/javadoc/uk/ac/manchester/cs/owlapi/modularity/SyntacticLocalityModuleExtractor.html).
-
+When you build your ontology, OntoPilot will read the ontology-specific input files and generate an import module for each external source ontology.
 
 ## The structure of the imports source files
 
@@ -69,7 +68,37 @@ And for an example of an ontology-specific entities file that uses a different m
 
 ## Module extraction methods
 
-## Retrieving related entities
+OntoPilot supports two module extraction methods, specified as the value of the `Method` column in the ontology-specific entities files.  The supported methods are `locality` and `single`.
+
+### Syntactic locality
+
+The `locality` extraction method is the default and the simplest to use.  This method extracts a set of entities from the source ontology using the notion of *syntactic locality*, as implemented by the [SyntacticLocalityModuleExtractor](http://owlapi.sourceforge.net/javadoc/uk/ac/manchester/cs/owlapi/modularity/SyntacticLocalityModuleExtractor.html) component of the OWL API.  This approach to generating modules is described in detail by Sattler et al. (http://ceur-ws.org/Vol-477/paper_33.pdf for the published version; http://www.dcs.bbk.ac.uk/~michael/insepDL.pdf for an extended version).  The basic idea is that, given a set of terms from a source ontology, we want to find a set of entities and axioms from the source ontology that, when imported, are logically indistinguishable from having imported the full source ontology.  Thus, all entities in a module source file that are flagged with the `locality` method will be grouped together in a single "seed set", and this seed set will be used to generate the syntactic locality module from the source ontology.
+
+Ideally, a syntactic locality import module will be much smaller than the source ontology while preserving all logical entailments with regard to the set of seed entities.  However, finding a *minimal* set of entities and axioms that satisfies the logical entailment requirement is a hard problem, and in general, the import module generated when using the `locality` method is not guaranteed to be minimal.  Sometimes, the generated module will still be quite large and might be too cumbersome for use in reasoning, in which case single-entity extraction should be considered as an alternative.
+
+### Single-entity extraction
+
+As its name implies, the `single` extraction method extracts a single entity from the external source ontology and adds it to the new import module.  All annotations for the entity are also retrieved, but by default, all other axioms and entities related to the entity are ignored.  This gives an ontology developer very fine-grained control over the contents of an import module, and that can be advantageous when it is important that important modules be as small as possible.  The obvious downside to this simplistic approach is that we might lose related entities and axioms that we are also interested in, such as the superclasses of an imported class.  To address this, OntoPilot can retrieve entities and axioms that are related to the target entity in some way and add them to the import module, too.
+
+### Retrieving related entities
+
+Often, we want to extract not only a single entity from an external ontology, but also the entities and axioms that are related to the target entity in some way.  For example, we might want to get the hierarchy of superclasses for a target class, all descendants (subclasses or subproperties) of a target entity, or the domains and ranges of imported properties.  OntoPilot can easily accomodate these scenarios through custom values of the `Related entities` column in the imports source files.
+
+The `Related entities` field can take any of the following values.  Multiple values can be provided as a comma-separated list.
+
+* `ancestors`: Retrieve the target entity and all of its ancestors (superclasses or superproperties).
+* `descendants`: Retrieve the target entity and all of its descendants (subclasses or subproperties).
+* `equivalents`: Retrieve the target entity and all other entities to which it is equivalent, according to explicit equivalency axioms.
+* `disjoints`: Retrieve the target entity and all other entities with which it is disjoint, according to explicit disjointness axioms.
+* `domains`: Retrieve the target object or data property and all named classes that are explicitly stated to be in its domain.
+* `ranges`: For object properties, retrieve the target property and all named classes that are explicitly stated to be in its range.  For data properties, retrieve the target property and all axioms defining its range.
+* `inverses`: Retrieve the target object property and any properties explicitly stated to be its inverse.
+* `types`: Retrieve the target named individual, all class assertion axioms for the named individual that reference named classes, and all named classes used in those assertions.  In other words, retrieve the target named individual and all of its named types.
+* `property assertions`: Retrieve the target named individual, all property assertion axioms for the named individual, and all properties used in those assertions.
+
+It is important to note that related entity/axiom retrieval is recursive across all desired relationship types.  Suppose, for example, that you want to retrieve a target object property and you provide `ancestors, domains` as the value of the `Related entities` field in the module source file.  In this case, OntoPilot will retrieve the target entity from the source ontology, all of its ancestors (superproperties), all classes in the domain of the target property, all classes in the domains of the target property's ancestors, and all ancestors (superclasses) of the property domain classes.
+
+## Onward
 
 Once you've [defined some new terms](Ontology-development) for your ontology and specified your ontology's imports, you are ready to [build your ontology](Building-an-ontology).
 
