@@ -1,14 +1,14 @@
-# Importing terms from external source ontologies
+# Importing entities from external source ontologies
 
 ## Overview
 
-As you define terms for your new ontology, you will probably need to use at least some terms from other ontologies, either as parent classes or properties for your own terms or in formal, logical definitions of your new terms.  If you use terms from other ontologies, you need some way to import those terms into your new ontology.  OWL provides an `import` mechanism that can be used to import external ontologies in their entirety, but this is usually discouraged because you will often use only a small subset of terms from an external ontology.  In that case, importing the entire external ontology to get only a handful of terms is inefficient.  A better approach is to create import "modules" by extracting a set of terms from an external ontology and saving the extracted terms to a standalone OWL file.  These import module OWL files can then be imported by your new ontology.
+As you define entities for your new ontology, you will probably need to use at least some entities from other ontologies, either as parent classes or properties for your new entities or in formal, logical definitions of your new entities.  If you use entities from other ontologies, you need some way to import those entities into your new ontology.  OWL provides an `import` mechanism that can be used to import external ontologies in their entirety, but this is usually discouraged because you will often use only a small subset of entities from an external ontology.  In that case, importing the entire external ontology to get only a handful of entities is inefficient.  A better approach is to create import "modules" by extracting a set of entities from an external ontology and saving the extracted entities (and relevant axioms) to a standalone OWL file.  These import module OWL files can then be imported by your new ontology.
 
-The files in the directory `src/imports` in your ontology project directory define which terms your ontology needs to import from other ontologies.  There is a single top-level imports file, called `imported_ontologies.csv` by default, which lists all of the ontologies that you wish to import.  For each imported ontology (and each row in `imported_ontologies.csv`), there is a corresponding CSV or spreadsheet file that lists all of the terms to import from the external ontology.  Thus, the procedure for importing terms from an external ontology is as follows (assuming you are using the [default project folder structure](https://github.com/stuckyb/ontopilot/wiki/Creating-a-new-ontology-project)).
+The files in the directory `src/imports` in your ontology project directory define which entities your ontology needs to import from other ontologies.  There is a single top-level imports file, called `imported_ontologies.csv` by default, which lists all of the ontologies that you wish to import.  For each imported ontology (and each row in `imported_ontologies.csv`), there is a corresponding CSV or spreadsheet file that lists all of the entities to import from the external ontology.  Thus, the procedure for importing entities from an external ontology is as follows (assuming you are using the [default project folder structure](https://github.com/stuckyb/ontopilot/wiki/Creating-a-new-ontology-project)).
 
 1. Add a row for the external ontology to `imported_ontologies.csv`.
-2. Create a CSV file or spreadsheet file to contain terms from the external ontology.  The name of this file must correspond to the file name given in `imported_ontologies.csv` (see details below).
-3. Add the terms to import from the external ontology to the new CSV or spreadsheet file.
+2. Create a CSV file or spreadsheet file to contain entities from the external ontology.  The name of this file must correspond to the file name given in `imported_ontologies.csv` (see details below).
+3. Add the entities to import from the external ontology to the new CSV or spreadsheet file.
 
 When you build your ontology, OntoPilot will read the ontology-specific input files and generate an import module for each external source ontology.
 
@@ -101,6 +101,10 @@ It is important to note that related entity/axiom retrieval is recursive across 
 ## Excluding entities from an import module
 
 Sometimes, one of the automated module extraction methods will extract terms that you explicitly do *not* want in the final import module.  If this is the case, you can use the `Exclude` column in the module source files to tell OntoPilot which terms it should ensure are not included in an import module.  `Exclude` can be used with `Related entities` to define sets of related terms that should be excluded from an import module.  So if, for example, you wanted to make sure that neither a particular target class nor any of its descendants are included in an import module, you would add a row to the module source file table for the excluded class, set the value of the `Exclude` field to `True` (or `T`, `true`, `yes`, etc.), and set the value of the `Related entities` field to `descendants`.  When excluded entities are included in a source file, OntoPilot will first build the import module using all included entities, then examine all excluded entities (and related entities, if specified), and ensure that they are removed form the final module.
+
+## Importing full ontologies
+
+There are situations where it makes the most sense to simply import an external ontology in its entirety rather than try to extract a suitable import module from it.  OntoPilot can easily handle this situation.  To import an entire source ontology, add a row for the external ontology to the top-level imports file (`imported_ontologies.csv` by default), then simply leave the `Entities file` field blank.
 
 ## Onward
 
