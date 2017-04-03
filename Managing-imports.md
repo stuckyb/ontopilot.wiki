@@ -1,5 +1,20 @@
 # Importing entities from external source ontologies
 
+Table of Contents
+=================
+
+  * [Overview](#overview)
+  * [The structure of the imports source files](#the-structure-of-the-imports-source-files)
+     * [Top-level imports file](#top-level-imports-file)
+     * [Ontology-specific entities files](#ontology-specific-entities-files)
+  * [Example imports source files](#example-imports-source-files)
+  * [Module extraction methods](#module-extraction-methods)
+     * [Syntactic locality](#syntactic-locality)
+     * [Single-entity extraction](#single-entity-extraction)
+     * [Retrieving related entities](#retrieving-related-entities)
+  * [Excluding entities from an import module](#excluding-entities-from-an-import-module)
+  * [Importing full ontologies](#importing-full-ontologies)
+
 ## Overview
 
 As you define entities for your new ontology, you will probably need to use at least some entities from other ontologies, either as parent classes or properties for your new entities or in formal, logical definitions of your new entities.  If you use entities from other ontologies, you need some way to import those entities into your new ontology.  OWL provides an `import` mechanism that can be used to import external ontologies in their entirety, but this is usually discouraged because you will often use only a small subset of entities from an external ontology.  In that case, importing the entire external ontology to get only a handful of entities is inefficient.  A better approach is to create import "modules" by extracting a set of entities from an external ontology and saving the extracted entities (and relevant axioms) to a standalone OWL file.  These import module OWL files can then be imported by your new ontology.
