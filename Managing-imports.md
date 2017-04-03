@@ -98,6 +98,10 @@ The `Related entities` field can take any of the following values.  Multiple val
 
 It is important to note that related entity/axiom retrieval is recursive across all desired relationship types.  Suppose, for example, that you want to retrieve a target object property and you provide `ancestors, domains` as the value of the `Related entities` field in the module source file.  In this case, OntoPilot will retrieve the target entity from the source ontology, all of its ancestors (superproperties), all classes in the domain of the target property, all classes in the domains of the target property's ancestors, and all ancestors (superclasses) of the property domain classes.
 
+## Excluding entities from an import module
+
+Sometimes, one of the automated module extraction methods will extract terms that you explicitly do *not* want in the final import module.  If this is the case, you can use the `Exclude` column in the module source files to tell OntoPilot which terms it should ensure are not included in an import module.  `Exclude` can be used with `Related entities` to define sets of related terms that should be excluded from an import module.  So if, for example, you wanted to make sure that neither a particular target class nor any of its descendants are included in an import module, you would add a row to the module source file table for the excluded class, set the value of the `Exclude` field to `True` (or `T`, `true`, `yes`, etc.), and set the value of the `Related entities` field to `descendants`.  When excluded entities are included in a source file, OntoPilot will first build the import module using all included entities, then examine all excluded entities (and related entities, if specified), and ensure that they are removed form the final module.
+
 ## Onward
 
 Once you've [defined some new terms](Ontology-development) for your ontology and specified your ontology's imports, you are ready to [build your ontology](Building-an-ontology).
