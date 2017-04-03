@@ -1,19 +1,16 @@
 # Importing entities from external source ontologies
 
-Table of Contents
-=================
-
-  * [Overview](#overview)
-  * [The structure of the imports source files](#the-structure-of-the-imports-source-files)
-     * [Top-level imports file](#top-level-imports-file)
-     * [Ontology-specific entities files](#ontology-specific-entities-files)
-  * [Example imports source files](#example-imports-source-files)
-  * [Module extraction methods](#module-extraction-methods)
-     * [Syntactic locality](#syntactic-locality)
-     * [Single-entity extraction](#single-entity-extraction)
-     * [Retrieving related entities](#retrieving-related-entities)
-  * [Excluding entities from an import module](#excluding-entities-from-an-import-module)
-  * [Importing full ontologies](#importing-full-ontologies)
+1. [Overview](#overview)
+1. [The structure of the imports source files](#the-structure-of-the-imports-source-files)
+   1. [Top-level imports file](#top-level-imports-file)
+   1. [Ontology-specific entities files](#ontology-specific-entities-files)
+1. [Example imports source files](#example-imports-source-files)
+1. [Module extraction methods](#module-extraction-methods)
+   1. [Syntactic locality](#syntactic-locality)
+   1. [Single-entity extraction](#single-entity-extraction)
+   1. [Retrieving related entities](#retrieving-related-entities)
+1. [Excluding entities from an import module](#excluding-entities-from-an-import-module)
+1. [Importing full ontologies](#importing-full-ontologies)
 
 ## Overview
 
