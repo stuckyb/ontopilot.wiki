@@ -1,47 +1,50 @@
 # Building an ontology
 
-## Overview
+## Basic build instructions
 
-[GNU make](https://www.gnu.org/software/make/) is used to manage the ontology build process.  Practically, this means that you can build (and rebuild) your ontology by issuing only one or a few commands.  To use make, run the `make` command from the command line, giving it the location of your project's `Makefile` and the name of a build "target".  The default `Makefile` (i.e., the `Makefile` that comes with the example project) defines two top-level build targets: "imports" and "ontology" (the default).  The target "imports" generates the external ontology import modules, and "ontology" compiles the complete ontology.
-
-The ontology build process is designed to support out-of-source builds, which have [many advantages over traditional, in-source builds](http://voices.canonical.com/jussi.pakkanen/2013/04/16/why-you-should-consider-using-separate-build-directories/).  This means that `make` should not be run from the root of the main source tree (it will actually refuse to do so); instead, you should first create a separate build directory (which can be located anywhere) and then run `make` from within the build directory.  For example:
-
+In most cases, to build your ontology, you only need to run one simple command.  First, make sure the root directory of your ontology project is your working directory.  If it is not, you'll need to do something like:
 ```
-$ cd /location/of/ontology/project
-$ mkdir build
-$ cd build
-$ make -f ../Makefile ontology
+$ cd /path/to/my/ontology/project
 ```
-
-If you are building your ontology for the first time, you will need to first build the import modules (see below), then build the actual ontology (again, see below).  As you continue developing your ontology, you will not need to rebuild the import modules unless you add new terms to them or add additional ontologies to import.
-
-
-### Building the import modules
-
-To build the import modules, make the build directory your working directory and then run:
-
+Then run:
 ```
-$ make -f ../Makefile imports
+$ ontopilot.py make ontology
 ```
+When you run the `make ontology` command, OntoPilot will first check the status of your ontology's import modules and build (or rebuild) the modules, if needed.  Then, it will parse your ontology source files and compile the OWL ontology document.  If you are using the default project folder structure, the compiled ontology will be placed in the `ontology` folder.  That's it!
 
-This will create a set of OWL files with names that end with `import_module.owl` (assuming you are using the provided `Makefile`), one for each external ontology that you are importing.  If you are using the suggested project layout, move or copy these import module files to the `import_modules` directory in your ontology project directory.  Then, push the new (or updated) module files to your remote source repository so that they are available to be imported by your new ontology.
+## Using partial command names
 
-TODO: Discuss how to add the required import statements to the base ontology.
-
-
-### Building the ontology
-
-To compile the actual ontology, make the build directory your working directory and then run:
-
+OntoPilot accepts partial command names as long as you provide enough characters so that the command can be uniquely distinguished from other commands.  So, instead of typing the full `make ontology` command, you can just run:
 ```
-$ make -f ../Makefile ontology
+$ ontopilot.py make ont
+```
+or even:
+```
+$ ontopilot.py m o
 ```
 
-Or, because "ontology" is the default build target, you can just run:
 
-```
-$ make -f ../Makefile
-```
+## Building only the import modules
 
-This will produce a single OWL file that contains the complete ontology, including all terms from the source CSV files listed in the project's `Makefile`.
+You can build the import modules by themselves, without also compiling the ontology.  To do this, run:
+```
+$ ontopilot.py make imports
+```
+This can be a useful option if you are fine-tuning, troubleshooting, or otherwise experimenting with one or more of your imports.
+
+## Ontology build options
+
+By default, the `make ontology` command will produce an OWL file that is a direct translation of your source files and that has one `import` statement for each of your import modules or imported ontologies.  You can change this behavior with the following options.
+* `-m` or `--merge_imports`: Instead of using `import` statements, merge the entities and axioms from the import modules directly into the compiled ontology.
+* `-r` or `--reason`: Run a reasoner on the ontology and add inferred axioms to the final ontology document.  Which reasoner to run, and which kinds of inferred axioms to add to the ontology, are specified in the project configuration file.  By default, OntoPilot will use the [HermiT reasoner](http://www.hermit-reasoner.com/).
+
+These options should be specified on the command line before the `make ontology` command.  For example, to produce an ontology with *both* merged imports and inferred axioms, you would run:
+```
+$ ontopilot.py --merge_imports --reason make ontology
+```
+Or, for the same results with less typing:
+```
+$ ontopilot.py -m -r make ont
+```
+Note that either of the `--merge_imports` or `--reason` options will also modify the name of the compiled OWL document, so you don't need to worry about accidentally overwriting a version of the ontology compiled with a different set of options.
 
