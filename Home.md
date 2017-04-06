@@ -11,14 +11,14 @@ OntoPilot is a system for managing the development of ontologies.  The key idea 
 OntoPilot is intended to manage three major tasks in ontology development: 1) importing existing terms from other ontologies; 2) defining new terms in a new ontology; and 3) generating release versions of an ontology.  These tasks are controlled by a simple project configuration file and a set of tabular data files that act as the source code for building a new, complete ontology.
 
 
-## How to develop ontologies with OntoPilot
+## OntoPilot documentation
 
-To develop an ontology with OntoPilot, follow these steps:
-
-1. [Install OntoPilot](Installation)
-1. [Create a new ontology project](Creating-a-new-ontology-project)
-1. [Define new terms for the ontology](wiki/Ontology-development)
-1. [Define the ontology's import modules](wiki/Managing-imports)
-1. [Build the ontology](wiki/Building-an-ontology)
-1. [Make a release version of the ontology](wiki/Releasing-an-ontology)
+1. Developing ontologies with OntoPilot
+  1. [Install OntoPilot](Installation)
+  1. [Create a new ontology project](Creating-a-new-ontology-project)
+  1. [Define new terms for the ontology](wiki/Ontology-development)
+  1. [Define the ontology's import modules](wiki/Managing-imports)
+  1. [Build the ontology](wiki/Building-an-ontology)
+  1. [Make a release version of the ontology](wiki/Releasing-an-ontology)
+1. [Command-line reference](wiki/Command-line-reference)
 
