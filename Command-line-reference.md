@@ -1,12 +1,12 @@
 # OntoPilot command-line reference
 
 1. [Overview](#overview)
-1. [General options](#general-options)
 1. [OntoPilot tasks](#ontopilot-tasks)
     1. [initialize](#initialize)
     1. [make](#make)
     1. [errorcheck](#errorcheck)
     1. [update_base](#update_base)
+1. [General options](#general-options)
 
 ## Overview
 The basic format of all OntoPilot commands is
@@ -14,26 +14,6 @@ The basic format of all OntoPilot commands is
 ontopilot.py [options] TASK_NAME [TASK_ARGUMENT]
 ```
 where `TASK_NAME` is one of `errorcheck`, `initialize`, `make`, or `update_base`.  Some tasks require a value for `TASK_ARGUMENT`, and some tasks accept one or more options.
-
-## General options
-A few options are not specific to any particular task.  These include:
-
-* `-h` or `--help`: Print usage information to the console.
-* `-c` or `--config_file`: Use a custom project configuration file.
-* `-f` or `--force`: Rebuild all components (ontology, imports, or both, depending on the build task), even if they appear to be up to date.
-
-For example, to show help information:
-```
-$ ontopilot.py -h
-```
-To specify a custom project configuration file for compiling an ontology:
-```
-$ ontopilot.py -c /path/to/config_file.conf make ontology
-```
-To force the compiled ontology to be (re)built, even if it appears to be up to date:
-```
-$ ontopilot.py --force make ontology
-```
 
 ## OntoPilot tasks
 ### initialize
@@ -71,5 +51,25 @@ $ ontopilot.py errorcheck
 Adds OWL `import` statements to the base ontology for each import module.  Ordinarily, `import` statements are only added to compiled ontologies.  However, for some ontology development workflows, it might be useful to add the imports directly to the base ontology.  For example, if the base ontology is directly edited as part of the development process, it might be necessary for imported entities to be available within the base ontology.  Example:
 ```
 $ ontopilot.py update_base
+```
+
+## General options
+A few options are not specific to any particular task.  These include:
+
+* `-h` or `--help`: Print usage information to the console.
+* `-c` or `--config_file`: Use a custom project configuration file.
+* `-f` or `--force`: Rebuild all components (ontology, imports, or both, depending on the build task), even if they appear to be up to date.
+
+For example, to show help information:
+```
+$ ontopilot.py -h
+```
+To specify a custom project configuration file for compiling an ontology:
+```
+$ ontopilot.py -c /path/to/config_file.conf make ontology
+```
+To force the compiled ontology to be (re)built, even if it appears to be up to date:
+```
+$ ontopilot.py --force make ontology
 ```
 
