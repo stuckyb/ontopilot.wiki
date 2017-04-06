@@ -34,7 +34,7 @@ demo/
         └── imported_ontologies.csv
 ```
 
-The `src` folder contains all of the source files for building your import modules and ontology files, and the folders `imports` and `ontology` are where import modules and ontology files will go when you have OntoPilot build them.  These topics are covered in [Managing imports](Managing-imports) and [Building an ontology](Building-an-ontology) and will not be discussed further here.
+The `src` folder contains all of the source files for building your import modules and ontology files, and the folders `imports` and `ontology` are where import modules and ontology files will go when you have OntoPilot build them.  These topics are covered in [Managing imports](Managing-imports) and [Building an ontology](Building-the-ontology) and will not be discussed further here.
 
 The file `project.conf` provides all of the information that OntoPilot needs to compile your project's import modules, build your project's ontology files, and generate release versions of your ontology.  If you open this configuration file in your favorite text editor (e.g., vim, emacs, notepad, etc.), you will see that it includes a large number of configurable settings and extensive documentation for each setting.  These settings allows you to customize many aspects of an ontology project, but for most projects, the default values for nearly all settings will be just fine.
 

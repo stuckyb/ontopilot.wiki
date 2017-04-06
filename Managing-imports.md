@@ -120,5 +120,5 @@ There are situations where it makes the most sense to simply import an external 
 
 ## Onward
 
-Once you've [defined some new terms](Ontology-development) for your ontology and specified your ontology's imports, you are ready to [build your ontology](Building-an-ontology).
+Once you've [defined some new terms](Ontology-development) for your ontology and specified your ontology's imports, you are ready to [build your ontology](Building-the-ontology).
 
