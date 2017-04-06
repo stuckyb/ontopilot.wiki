@@ -33,6 +33,7 @@ For more information about the results of running the `initialize` command, see 
 $ ontopilot.py [options] make TARGET
 ```
 where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is summarized in the following table.
+
 |Target|Purpose|Options|
 |------|-------|-------|
 |`imports`|Builds the imports modules.|None.|
