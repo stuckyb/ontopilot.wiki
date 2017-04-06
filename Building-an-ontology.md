@@ -1,4 +1,9 @@
-# Building an ontology
+# Building ontology documents and import modules
+
+  1. [Basic build instructions](#basic-build-instructions)
+  1. [Using partial command names](#using-partial-command-names)
+  1. [Building only the import modules](#building-only-the-import-modules)
+  1. [Ontology build options](#ontology-build-options)
 
 ## Basic build instructions
 
