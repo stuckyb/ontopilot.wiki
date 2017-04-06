@@ -14,11 +14,11 @@ OntoPilot is intended to manage three major tasks in ontology development: 1) im
 ## OntoPilot documentation
 
 1. Developing ontologies with OntoPilot
-  1. [Install OntoPilot](Installation)
-  1. [Create a new ontology project](Creating-a-new-ontology-project)
-  1. [Define new terms for the ontology](wiki/Ontology-development)
-  1. [Define the ontology's import modules](wiki/Managing-imports)
-  1. [Build the ontology](wiki/Building-an-ontology)
-  1. [Make a release version of the ontology](wiki/Releasing-an-ontology)
+    1. [Install OntoPilot](Installation)
+    1. [Create a new ontology project](Creating-a-new-ontology-project)
+    1. [Define new terms for the ontology](wiki/Ontology-development)
+    1. [Define the ontology's import modules](wiki/Managing-imports)
+    1. [Build the ontology](wiki/Building-an-ontology)
+    1. [Make a release version of the ontology](wiki/Releasing-an-ontology)
 1. [Command-line reference](wiki/Command-line-reference)
 
