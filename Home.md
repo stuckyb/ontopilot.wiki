@@ -13,7 +13,7 @@ OntoPilot is intended to manage three major tasks in ontology development: 1) im
 
 ## OntoPilot documentation
 
-1. Developing ontologies with OntoPilot
+1. Guide to developing ontologies with OntoPilot
     1. [Install OntoPilot](Installation)
     1. [Create a new ontology project](Creating-a-new-ontology-project)
     1. [Define new terms for the ontology](wiki/Ontology-development)
