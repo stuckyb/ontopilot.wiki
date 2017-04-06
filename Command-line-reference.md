@@ -1,12 +1,12 @@
 # OntoPilot command-line reference
 
-    1. [Overview](#overview)
-    1. [General options](#general-options)
-    1. [OntoPilot tasks](#ontopilot-tasks)
-       1. [initialize](#initialize)
-       1. [make](#make)
-       1. [errorcheck](#errorcheck)
-       1. [update_base](#update_base)
+1. [Overview](#overview)
+1. [General options](#general-options)
+1. [OntoPilot tasks](#ontopilot-tasks)
+    1. [initialize](#initialize)
+    1. [make](#make)
+    1. [errorcheck](#errorcheck)
+    1. [update_base](#update_base)
 
 ## Overview
 The basic format of all OntoPilot commands is
