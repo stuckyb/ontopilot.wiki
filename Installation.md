@@ -1,3 +1,9 @@
+
+  1. [Prerequisites](#prerequisites)
+  1. [Installing OntoPilot](#installing-ontopilot)
+  1. [Updating your search path](#updating-your-search-path)
+
+
 ## Prerequisites
 
 OntoPilot is mostly self-contained and has few software installation dependencies.  The only required software is the [Java run-time environment](https://www.java.com/), and there is a very good chance your computer already has Java installed (many popular software programs also require it).  It is easy to [check if your computer has Java installed](https://www.java.com/en/download/installed8.jsp) and install it, if needed.
