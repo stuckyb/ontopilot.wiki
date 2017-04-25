@@ -36,7 +36,7 @@ where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is su
 
 |Target|Purpose|Options|Examples|
 |------|-------|-------|--------|
-|`imports`|Builds the imports modules.|None.|`$ ontopilot make imports`|
+|`imports`|Builds the imports modules.|None.|`$ ontopilot&nbsp;make&nbsp;imports`|
 |`ontology`|Compiles an OWL ontology document.|`-m` or `--merge_imports`: Merge import axioms and entities into the target ontology.<br />`-r` or `--reason`: Add inferred axioms to the ontology.|`$ ontoilot make ontology`<br />`$ ontopilot make ontology -m -r`|
 |`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|`$ ontopilot make release`<br />`$ ontopilot make release --release_date 2017-02-24`|
 
