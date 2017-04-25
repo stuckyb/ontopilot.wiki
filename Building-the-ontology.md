@@ -43,13 +43,13 @@ By default, the `make ontology` command will produce an OWL file that is a direc
 * `-m` or `--merge_imports`: Instead of using `import` statements, merge the entities and axioms from the import modules directly into the compiled ontology.
 * `-r` or `--reason`: Run a reasoner on the ontology and add inferred axioms to the final ontology document.  Which reasoner to run, and which kinds of inferred axioms to add to the ontology, are specified in the project configuration file.  By default, OntoPilot will use the [HermiT reasoner](http://www.hermit-reasoner.com/).
 
-These options should be specified on the command line before the `make ontology` command.  For example, to produce an ontology with *both* merged imports and inferred axioms, you would run:
+These options should be specified on the command line either before or after the `make ontology` command.  For example, to produce an ontology with *both* merged imports and inferred axioms, you would run:
 ```
-$ ontopilot --merge_imports --reason make ontology
+$ ontopilot make ontology --merge_imports --reason
 ```
 Or, for the same results with less typing:
 ```
-$ ontopilot -m -r make ont
+$ ontopilot make ont -m -r
 ```
 Note that either of the `--merge_imports` or `--reason` options will also modify the name of the compiled OWL document, so you don't need to worry about accidentally overwriting a version of the ontology compiled with a different set of options.
 
