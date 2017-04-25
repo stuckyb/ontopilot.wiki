@@ -11,9 +11,9 @@
 ## Overview
 The basic format of all OntoPilot commands is
 ```
-ontopilot [options] TASK_NAME [TASK_ARGUMENT]
+ontopilot [options] TASK_NAME [TASK_ARGUMENT] [options]
 ```
-where `TASK_NAME` is one of `errorcheck`, `initialize`, `make`, or `update_base`.  Some tasks require a value for `TASK_ARGUMENT`, and some tasks accept one or more options.
+where `TASK_NAME` is one of `error_check`, `initialize`, `make`, `update_base`, or `inference_pipeline`.  Some tasks require a value for `TASK_ARGUMENT`, and some tasks accept one or more options.  Options can be specified either before or after `TASK_NAME` and `TASK_ARGUMENT`.
 
 ## OntoPilot tasks
 ### initialize
@@ -32,23 +32,23 @@ For more information about the results of running the `initialize` command, see 
 ```
 $ ontopilot [options] make TARGET
 ```
-where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is summarized in the following table.
+where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is summarized in the following table, including any relevant options that modify the behavior of the command.
 
-|Target|Purpose|Options|
-|------|-------|-------|
-|`imports`|Builds the imports modules.|None.|
-|`ontology`|Compiles an OWL ontology document.|`m` or `--merge_imports`: Merge import axioms and entities into the target ontology.<br />`r` or `--reason`: Add inferred axioms to the ontology.|
-|`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.|
+|Target|Purpose|Options|Examples|
+|------|-------|-------|--------|
+|`imports`|Builds the imports modules.|None.|`$ ontopilot make imports`|
+|`ontology`|Compiles an OWL ontology document.|`-m` or `--merge_imports`: Merge import axioms and entities into the target ontology.<br />`-r` or `--reason`: Add inferred axioms to the ontology.|`$ ontoilot make ontology`<br />`$ ontopilot make ontology -m -r`|
+|`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|`$ ontopilot make release`<br />`$ ontopilot make release --release_date 2017-02-24`|
 
 For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).
 
-### errorcheck
+### error_check (or errorcheck)
 Runs a consistency check on the compiled ontology and inspects the ontology for unsatisfiable classes.  Example:
 ```
 $ ontopilot errorcheck
 ```
 
-### update_base
+### update_base (or updatebase)
 Adds OWL `import` statements to the base ontology for each import module.  Ordinarily, `import` statements are only added to compiled ontologies.  However, for some ontology development workflows, it might be useful to add the imports directly to the base ontology.  For example, if the base ontology is directly edited as part of the development process, it might be necessary for imported entities to be available within the base ontology.  Example:
 ```
 $ ontopilot update_base
@@ -71,6 +71,6 @@ $ ontopilot -c /path/to/config_file.conf make ontology
 ```
 To force the compiled ontology to be (re)built, even if it appears to be up to date:
 ```
-$ ontopilot --force make ontology
+$ ontopilot make ontology --force
 ```
 
