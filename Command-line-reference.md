@@ -36,9 +36,9 @@ where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is su
 
 |Target|Purpose|Options|Examples|
 |------|-------|-------|--------|
-|`imports`|Builds the imports modules.|None.|`$ ontopilot&nbsp;make&nbsp;imports`|
-|`ontology`|Compiles an OWL ontology document.|`-m` or `--merge_imports`: Merge import axioms and entities into the target ontology.<br />`-r` or `--reason`: Add inferred axioms to the ontology.|`$ ontoilot make ontology`<br />`$ ontopilot make ontology -m -r`|
-|`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|`$ ontopilot make release`<br />`$ ontopilot make release --release_date 2017-02-24`|
+|`imports`|Builds the imports modules.|None.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;imports</code>|
+|`ontology`|Compiles an OWL ontology document.|`-m` or `--merge_imports`: Merge import axioms and entities into the target ontology.<br />`-r` or `--reason`: Add inferred axioms to the ontology.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;ontology</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;ontology&nbsp;-m&nbsp;-r</code>|
+|`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|`$&nbsp;ontopilot&nbsp;make&nbsp;release`<br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;release&nbsp;--release_date&nbsp;2017-02-24</code>|
 
 For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).
 
