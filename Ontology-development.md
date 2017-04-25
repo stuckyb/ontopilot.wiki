@@ -1,8 +1,25 @@
+
+  1. [Overview](#overview)
+  1. [Supported file types](#supported-file-types)
+  1. [The structure of the source files](#the-structure-of-the-source-files)
+     1. [Column names for all ontology entities](#column-names-for-all-ontology-entities)
+     1. [Column names for classes](#column-names-for-classes)
+     1. [Column names for object properties.](#column-names-for-object-properties)
+     1. [Column names for data properties.](#column-names-for-data-properties)
+     1. [Column names for annotation properties.](#column-names-for-annotation-properties)
+     1. [Column names for individuals.](#column-names-for-individuals)
+     1. [Summary](#summary)
+  1. [Example source tables](#example-source-tables)
+  1. [Custom annotation columns](#custom-annotation-columns)
+  1. [Organizing your term descriptions](#organizing-your-term-descriptions)
+  1. [Telling OntoPilot about your source files](#telling-ontopilot-about-your-source-files)
+
+
 ## Overview
 
 Defining new entities (OWL classes, properties, or individuals) is the heart of ontology development.  With OntoPilot, new ontology entities are defined in a set of tabular data files (spreadsheets, e.g.) in the folder `src/entities` in your main project folder (assuming you are using the suggested project structure).  Each source file contains one or more tables of ontology entities, and each table row contains the information needed to define a single entity.  These tabular data files are, effectively, the "source code" that is used to compile the complete ontology.
 
-All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, OntoPilot will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, and you are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
+All ontology projects must also include a base ontology file, which, if you use the default project structure, will have a name like `src/demo-base.owl`, assuming the main ontology file is called `demo.owl`.  When you compile your main ontology, OntoPilot will add the entities defined in your source table files to the base ontology.  Typically, the base ontology is a bare-bones, mostly empty OWL ontology, but you are free to edit and modify it as much as you like.  For example, you might want to edit the base ontology to add ontology metadata (authorship attribution, for instance).
 
 If you used OntoPilot's `init` command to create a new project, your `src/entities` folder will already contain three example source files, one each for classes, properties, and individuals.  These files are a good guide to help you get started.
 
@@ -113,7 +130,7 @@ This table lists all column names recognized by OntoPilot and indicates to which
 
 In addition to the columns described above, source tables can also contain any number of additional columns; these will simply be ignored by OntoPilot.  Extra columns can be useful for a variety of reasons, such as writing developers' comments or notes.
 
-## Example tables
+## Example source tables
 
 Here is a short example of a valid source table, taken from the [Plant Phenology Ontology](https://github.com/PlantPhenoOntology/PPO).
 
