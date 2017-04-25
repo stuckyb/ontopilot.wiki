@@ -24,7 +24,7 @@ C:\> path\to\installation\location\ontopilot\bin\ontopilot.bat -h
 
 If you are on GNU/Linux or MacOS, run
 ```
-$ cd /path/to/installation/location/ontopilot/bin/ontopilot.sh -h
+$ /path/to/installation/location/ontopilot/bin/ontopilot.sh -h
 ```
 If successful, OntoPilot should print a bunch of help information to the terminal window and then quit.
 
