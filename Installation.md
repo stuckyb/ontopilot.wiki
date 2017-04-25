@@ -30,7 +30,7 @@ C:\> path\to\installation\location\ontopilot\bin\ontopilot.bat -h
 
 If you are on GNU/Linux or MacOS, run
 ```
-$ /path/to/installation/location/ontopilot/bin/ontopilot.sh -h
+$ /path/to/installation/location/ontopilot/bin/ontopilot -h
 ```
 If successful, OntoPilot should print a bunch of help information to the terminal window and then quit.
 
@@ -39,5 +39,5 @@ If successful, OntoPilot should print a bunch of help information to the termina
 
 After installing OntoPilot, you can optionally set your search path to include OntoPilot's executable program.  This is very handy because it allows you to run OntoPilot like any other terminal command, without needing to type the path to the installation location.  The OntoPilot executables are located in the directory `/path/to/installation/location/ontopilot/bin`, so you will need to add this directory to your search path.  On all major PC operating systems (GNU/Linux, Windows, and OSX), the search path is controlled by the value of an environment variable called `PATH` that contains a list of directories; you will need to add `/path/to/installation/location/ontopilot/bin` to this list.  So, for example, if you installed OntoPilot in the directory `/opt`, then you would add `/opt/ontopilot/bin` to your search path.  If you are unsure about how to do this, see [these detailed instructions](https://www.java.com/en/download/help/path.xml) (if you use OSX, follow the directions for Solaris and Linux).
 
-Note that modifying your search path is completely optional, but if you choose not to add OntoPilot to your search path then you will need to specify the full path to OntoPilot's location every time you run OntoPilot.  This quickly gets annoying, so it is probably easiest to just update your search path.
+Note that modifying your search path is completely optional, but if you choose not to add OntoPilot to your search path then you will need to specify the full path to OntoPilot's location every time you run OntoPilot.  This quickly gets annoying, so it is probably easiest to just update your search path.  All of the example commands in the rest of the user documentation will assume that OntoPilot's install location has been added to the system search path.
 

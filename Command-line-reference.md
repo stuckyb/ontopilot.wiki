@@ -11,7 +11,7 @@
 ## Overview
 The basic format of all OntoPilot commands is
 ```
-ontopilot.py [options] TASK_NAME [TASK_ARGUMENT]
+ontopilot [options] TASK_NAME [TASK_ARGUMENT]
 ```
 where `TASK_NAME` is one of `errorcheck`, `initialize`, `make`, or `update_base`.  Some tasks require a value for `TASK_ARGUMENT`, and some tasks accept one or more options.
 
@@ -19,18 +19,18 @@ where `TASK_NAME` is one of `errorcheck`, `initialize`, `make`, or `update_base`
 ### initialize
 Turns the current directory into a new OntoPilot ontology project.  The name of the compiled ontology file for the new project must be provided as the value of `TASK_ARGUMENT`.  For example:
 ```
-$ ontopilot.py initialize demo.owl
+$ ontopilot initialize demo.owl
 ```
 Or, equivalently (task names may be abbreviated):
 ```
-$ ontopilot.py init demo.owl
+$ ontopilot init demo.owl
 ```
 For more information about the results of running the `initialize` command, see [creating a new ontology project](Creating-a-new-ontology-project).
 
 ### make
 `make` is the workhorse OntoPilot command; it is used to build ontologies, import modules, and ontology releases.  The `make` command is called as follows:
 ```
-$ ontopilot.py [options] make TARGET
+$ ontopilot [options] make TARGET
 ```
 where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is summarized in the following table.
 
@@ -45,13 +45,13 @@ For more information about the `imports` and `ontology` targets, see [building t
 ### errorcheck
 Runs a consistency check on the compiled ontology and inspects the ontology for unsatisfiable classes.  Example:
 ```
-$ ontopilot.py errorcheck
+$ ontopilot errorcheck
 ```
 
 ### update_base
 Adds OWL `import` statements to the base ontology for each import module.  Ordinarily, `import` statements are only added to compiled ontologies.  However, for some ontology development workflows, it might be useful to add the imports directly to the base ontology.  For example, if the base ontology is directly edited as part of the development process, it might be necessary for imported entities to be available within the base ontology.  Example:
 ```
-$ ontopilot.py update_base
+$ ontopilot update_base
 ```
 
 ## General options
@@ -63,14 +63,14 @@ A few options are not specific to any particular task.  These include:
 
 For example, to show help information:
 ```
-$ ontopilot.py -h
+$ ontopilot -h
 ```
 To specify a custom project configuration file for compiling an ontology:
 ```
-$ ontopilot.py -c /path/to/config_file.conf make ontology
+$ ontopilot -c /path/to/config_file.conf make ontology
 ```
 To force the compiled ontology to be (re)built, even if it appears to be up to date:
 ```
-$ ontopilot.py --force make ontology
+$ ontopilot --force make ontology
 ```
 

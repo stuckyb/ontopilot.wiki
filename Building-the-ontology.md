@@ -13,7 +13,7 @@ $ cd /path/to/my/ontology/project
 ```
 Then run:
 ```
-$ ontopilot.py make ontology
+$ ontopilot make ontology
 ```
 When you run the `make ontology` command, OntoPilot will first check the status of your ontology's import modules and build (or rebuild) the modules, if needed.  Then, it will parse your ontology source files and compile the OWL ontology document.  If you are using the default project folder structure, the compiled ontology will be placed in the `ontology` folder.  That's it!
 
@@ -21,11 +21,11 @@ When you run the `make ontology` command, OntoPilot will first check the status 
 
 OntoPilot accepts partial command names as long as you provide enough characters so that the command can be uniquely distinguished from other commands.  So, instead of typing the full `make ontology` command, you can just run:
 ```
-$ ontopilot.py make ont
+$ ontopilot make ont
 ```
 or even:
 ```
-$ ontopilot.py m o
+$ ontopilot m o
 ```
 
 
@@ -33,7 +33,7 @@ $ ontopilot.py m o
 
 You can build the import modules by themselves, without also compiling the ontology.  To do this, run:
 ```
-$ ontopilot.py make imports
+$ ontopilot make imports
 ```
 This can be a useful option if you are fine-tuning, troubleshooting, or otherwise experimenting with one or more of your imports.
 
@@ -45,11 +45,11 @@ By default, the `make ontology` command will produce an OWL file that is a direc
 
 These options should be specified on the command line before the `make ontology` command.  For example, to produce an ontology with *both* merged imports and inferred axioms, you would run:
 ```
-$ ontopilot.py --merge_imports --reason make ontology
+$ ontopilot --merge_imports --reason make ontology
 ```
 Or, for the same results with less typing:
 ```
-$ ontopilot.py -m -r make ont
+$ ontopilot -m -r make ont
 ```
 Note that either of the `--merge_imports` or `--reason` options will also modify the name of the compiled OWL document, so you don't need to worry about accidentally overwriting a version of the ontology compiled with a different set of options.
 

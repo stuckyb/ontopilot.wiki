@@ -4,12 +4,12 @@ To begin using OntoPilot, you will need to create a new, "empty" ontology projec
 
 First, create an empty folder for your new ontology project.  It can be located anywhere on your computer's file system.
 
-Then, from within the new folder, run `ontopilot.py` with the `init` command, and give it the name you'd like to use for your project's ontology file.  For example, if your ontology will be called `demo.owl`, the commands to run would look something like this.
+Then, from within the new folder, run `ontopilot` with the `init` command, and give it the name you'd like to use for your project's ontology file.  For example, if your ontology will be called `demo.owl`, the commands to run would look something like this.
 
 ```
 $ mkdir demo
 $ cd demo
-$ ontopilot.py init demo.owl
+$ ontopilot init demo.owl
 ```
 
 When you run the `init` command, OntoPilot turns the current directory into a complete ontology project that includes a project configuration file, a base ontology file, and source files for imports and ontology entities.
