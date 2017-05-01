@@ -67,7 +67,7 @@ These column names apply to OWL object properties.  Object properties define rel
 |:--------------:|:----------|
 |*Parent*|Parent object properties for the new object property.|
 |*Subproperty of*|Same as *Parent*.|
-|*Superproperty of*|Child properties (subproperties) of the new object property.|
+|*Superproperty&nbsp;of*|Child properties (subproperties) of the new object property.|
 |*Domain*|The domain of the new property; that is, which classes can serve as `subject` in assertions of the form `subject new_object_property object`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Range*|The range of the new property; that is, which classes can serve as `object` in assertions of the form `subject new_object_property object`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Inverse*|Properties that are inverses of the new object property.|
@@ -82,7 +82,7 @@ These column names apply to OWL data properties.  Data properties (also called "
 |:--------------:|:----------|
 |*Parent*|Parent data properties for the new data property.|
 |*Subproperty of*|Same as *Parent*.|
-|*Superproperty of*|Child properties (subproperties) of the new data property.|
+|*Superproperty&nbsp;of*|Child properties (subproperties) of the new data property.|
 |*Domain*|The domain of the new property; that is, which classes can serve as `subject` in assertions of the form `subject new_data_property data_literal`.  Can be specified as either individual named classes or complex class expressions in Manchester Syntax.|
 |*Range*|The range of the new property; that is, which values can serve as `data_literal` in assertions of the form `subject new_data_property data_literal`.  Can be either a basic data type (e.g., `xsd:integer`) or a more complicated data range specification (e.g., `xsd:integer[>10]`).  Data ranges should be written in Manchester Syntax.|
 |*Disjoint with*|Properties with which the new data property is disjoint.|
@@ -96,7 +96,7 @@ These column names apply to OWL annotation properties.  Annotation properties ar
 |:--------------:|:----------|
 |*Parent*|Parent annotation properties for the new annotation property.|
 |*Subproperty of*|Same as *Parent*.|
-|*Superproperty of*|Child properties (subproperties) of the new annotation property.|
+|*Superproperty&nbsp;of*|Child properties (subproperties) of the new annotation property.|
 
 ### Column names for individuals.
 
