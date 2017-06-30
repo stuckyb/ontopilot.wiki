@@ -10,7 +10,7 @@ OntoPilot is first and foremost a system for managing the development of ontolog
 2. Ontology development is easily modularized by organizing terms into separate source files.
 3. Anyone with basic spreadsheet skills can contribute to ontology development without investing a great deal of time in learning specialized ontology editing tools or ontology implementation languages.  This makes it much easier for domain experts to directly participate in the process of creating and reviewing an ontology.
 
-OntoPilot is intended to manage three major tasks in ontology development: 1) importing existing terms from other ontologies; 2) defining new terms in a new ontology; and 3) generating release versions of an ontology.  These tasks are controlled by a simple project configuration file and a set of tabular data files that act as the source code for building a new, complete ontology.
+OntoPilot is intended to manage four major tasks in ontology development: 1) importing existing terms from other ontologies; 2) defining new terms in a new ontology; 3) generating release versions of an ontology; and 4) creating documentation for an ontology.  These tasks are controlled by a simple project configuration file and a set of tabular data files that act as the source code for building a new, complete ontology.
 
 ### Data reasoning with OntoPilot
 
@@ -28,5 +28,6 @@ This documentation is still incomplete.  Most notably, documentation for using O
     1. [Define the ontology's import modules](wiki/Managing-imports)
     1. [Build the ontology](wiki/Building-the-ontology)
     1. [Make a release version of the ontology](wiki/Releasing-the-ontology)
+    1. [Create documentation for the ontology](wiki/Ontology-documentation)
 1. [Command-line reference](wiki/Command-line-reference)
 
