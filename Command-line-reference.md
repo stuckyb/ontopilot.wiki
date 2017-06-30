@@ -41,7 +41,7 @@ where TARGET is one of `imports`, `ontology`, `release`, or `documentation`.  Ea
 |`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;release</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;release&nbsp;--release_date&nbsp;2017-02-24</code>|
 |`documentation`|Builds the ontology documentation files.|None.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;documentation</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;doc</code>|
 
-For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).  For more information about the `documentation` target, see [building documentation for the ontology](Ontology-documentation).
+For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).  For more information about the `documentation` target, see [creating documentation for the ontology](Ontology-documentation).
 
 ### error_check (or errorcheck)
 Runs a consistency check on the compiled ontology and inspects the ontology for unsatisfiable classes.  Example:
