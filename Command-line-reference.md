@@ -28,19 +28,20 @@ $ ontopilot init demo.owl
 For more information about the results of running the `initialize` command, see [creating a new ontology project](Creating-a-new-ontology-project).
 
 ### make
-`make` is the workhorse OntoPilot command; it is used to build ontologies, import modules, and ontology releases.  The `make` command is called as follows:
+`make` is the workhorse OntoPilot command; it is used to build ontologies, import modules, ontology releases, and ontology documentation.  The `make` command is called as follows:
 ```
 $ ontopilot [options] make TARGET
 ```
-where TARGET is one of `imports`, `ontology`, or `release`.  Each of these is summarized in the following table, including any relevant options that modify the behavior of the command.
+where TARGET is one of `imports`, `ontology`, `release`, or `documentation`.  Each of these is summarized in the following table, including any relevant options that modify the behavior of the command.
 
 |Target|Purpose|Options|Examples|
 |------|-------|-------|--------|
 |`imports`|Builds&nbsp;the&nbsp;imports modules.|None.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;imports</code>|
 |`ontology`|Compiles an OWL ontology document.|`-m`&nbsp;or&nbsp;`--merge_imports`: Merge import axioms and entities into the target ontology.<br />`-r` or `--reason`: Add inferred axioms to the ontology.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;ontology</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;ontology&nbsp;-m&nbsp;-r</code>|
 |`release`|Makes an ontology release.|`-d` or `--release_date`: Set a custom date for the release.  The date must be in the format `YYYY-MM-DD`.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;release</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;release&nbsp;--release_date&nbsp;2017-02-24</code>|
+|`documentation`|Builds the ontology documentation files.|None.|<code>$&nbsp;ontopilot&nbsp;make&nbsp;documentation</code><br /><code>$&nbsp;ontopilot&nbsp;make&nbsp;doc</code>|
 
-For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).
+For more information about the `imports` and `ontology` targets, see [building the ontology](Building-the-ontology).  For more information about the `release` target, see [making a release version of the ontology](Releasing-the-ontology).  For more information about the `documentation` target, see [building documentation for the ontology](Ontology-documentation).
 
 ### error_check (or errorcheck)
 Runs a consistency check on the compiled ontology and inspects the ontology for unsatisfiable classes.  Example:
