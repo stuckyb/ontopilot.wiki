@@ -1,5 +1,11 @@
 # OntoPilot: Software for Ontology Development and Deployment
 
+1. [Introduction](#introduction)
+   1. [Developing ontologies with OntoPilot](#developing-ontologies-with-ontopilot)
+   1. [Data reasoning with OntoPilot](#data-reasoning-with-ontopilot)
+1. [OntoPilot documentation](#ontopilot-documentation)
+
+
 ## Introduction
 
 ### Developing ontologies with OntoPilot
