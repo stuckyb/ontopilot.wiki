@@ -35,7 +35,7 @@ releases/
     ├── demo-merged.owl
     └── demo-raw.owl
 ```
-The `imports` folder contains the imports module OWL files for the ontology (represented in the diagram above by `...`), each with its own, unique version IRI.  THe file `demo.owl` is the main released ontology document; it contains a reasoned version of the compiled ontology.  The file `demo-merged.owl` is the same as `demo.owl` except that all imported entities have been directly merged into the ontology document (i.e., there are no external imports), and `demo-raw.owl` is the unreasoned ontology without merged imports.
+The `imports` folder contains the imports module OWL files for the ontology (represented in the diagram above by `...`), each with its own, unique version IRI.  The file `demo.owl` is the main released ontology document; it contains a reasoned version of the compiled ontology.  The file `demo-merged.owl` is the same as `demo.owl` except that all imported entities have been directly merged into the ontology document (i.e., there are no external imports), and `demo-raw.owl` is the unreasoned ontology, also without merged imports.
 
 ## Release options
 
