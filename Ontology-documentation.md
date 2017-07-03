@@ -86,7 +86,78 @@ One final note about using the `descendants:` directive.  Sometimes, you do not 
   descendants: 1
 ```
 
-### Markdown
+## Introduction to Markdown
 
-Everything in a docspec file that is not part of an ontology entity statement is interpreted as Markdown text.  If you are unfamiliar with [Markdown](https://daringfireball.net/projects/markdown/), it is a simple, easy-to-learn, plain text format for writing documents.
+Everything in a docspec file that is not part of an ontology entity statement is interpreted as Markdown text.  If you are unfamiliar with [Markdown](https://daringfireball.net/projects/markdown/), it is a simple, easy-to-learn, plain text format for writing documents.  Here, I will introduce a few basic Markdown features and give pointers to more complete documentation for those who wish to learn more.
 
+Writing Markdown is easy.  Basically, you just write your content, occasionally inserting simple formatting marks.
+
+### Paragraphs and links
+Paragraphs are nothing more than one or more lines of text.  Separate paragraphs with blank lines.  To emphasize (italicize) text, enclose it in asterisks, e.g. `*emphasized text*`.  To embolden text, enclose it in two asterisks, e.g., `**strongly emphasized text**`.
+
+Links are included by putting the link text in square brackets (`[]`) and the link URL in parentheses (`()`); e.g. `[this is the link text](http://this.is.the/link/url)`.
+
+Here is an example of two paragraphs:
+```
+A paragraph of text.  This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
+
+Another paragraph of text with an *emphasized* word.
+```
+
+### Headings
+Headings are distinguished by lines that start with one or more hash marks (`#`).  Top-level headers start with a single `#`, level-two headers start with `##`, and so on.  For example:
+```
+# Top-level header
+
+## Level-two header
+```
+
+### Lists
+Unordered (bulleted) lists are created by starting each list item with an asterisk (`*`).  Ordered (numbered) lists are created by starting each list item with any number.
+```
+* unordered list item
+* 2nd unordered list item
+
+1. ordered list item
+1. 2nd ordered list item
+1. 3rd ordered list item
+```
+Note that for the ordered list, the `1.` placeholders will automatically be converted to the correct numbering when the Markdown is translated to a display format, such as HTML.
+
+### Complete example
+To put all of this together, here is an example that uses all of the formatting marks discussed above:
+```
+# Markdown example
+
+## Paragraphs
+A paragraph of text.  This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
+
+Another paragraph of text with an *emphasized* word.
+
+## Lists
+
+### Unordered list
+* unordered list item
+* 2nd unordered list item
+
+### Ordered list
+1. ordered list item
+1. 2nd ordered list item
+1. 3rd ordered list item
+```
+And here is what it looks like after OntoPilot converts it to HTML.
+
+That's just about all there is to it.  Markdown includes a few more features and nuances not covered here; see the [official documentation](https://daringfireball.net/projects/markdown/) for more.  OntoPilot's Markdown support is based on the [Python Markdown](https://pythonhosted.org/Markdown/) package; see that package's [official documentation](https://pythonhosted.org/Markdown/siteindex.html) for more details about how it works and a few minor differences from the reference Markdown implementation.
+
+## Generating the documentation
+
+Once you've written a docspec file, generating documentation for your ontology is very easy.  Run
+```
+$ ontopilot make documentation
+```
+and OntoPilot will read your docspec file, convert it to documentation in some format (HTML by default), and write the results to your project's `documentation` directory.  OntoPilot allows you to abbreviate commands, so you could also run:
+```
+$ ontopilot make doc
+```
+
+If you would like to customize anything about the documentation build process, such as how the documentation files are named, where they are located, or what format to use, you can change the relevant settings in your project's configuration file (called `project.conf` by default).
