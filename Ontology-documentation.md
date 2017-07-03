@@ -1,5 +1,18 @@
 # Creating documentation for an ontology
 
+    1. [Overview](#overview)
+    1. [The documentation specification file](#the-documentation-specification-file)
+    1. [Ontology entity statements](#ontology-entity-statements)
+       1. [Basic ontology entity statements](#basic-ontology-entity-statements)
+       1. [Nesting ontology entity statements with the children: directive](#nesting-ontology-entity-statements-with-the-children-directive)
+       1. [Automatic entity retrieval with the descendants: directive](#automatic-entity-retrieval-with-the-descendants-directive)
+    1. [Introduction to Markdown](#introduction-to-markdown)
+       1. [Paragraphs and links](#paragraphs-and-links)
+       1. [Headings](#headings)
+       1. [Lists](#lists)
+       1. [Complete example](#complete-example)
+    1. [Generating the documentation](#generating-the-documentation)
+
 ## Overview
 
 Once you've developed an ontology and are ready to share it with others, OntoPilot makes it easy to create user-friendly documentation for the terms and entities in your ontology.  Just as important, OntoPilot also makes it easy to keep your documentation up to date as your ontology changes.
@@ -69,7 +82,7 @@ Ontology entity statements can be nested so that one or more entities appear as 
 ```
 Click here to see what this example looks like when OntoPilot converts it to HTML documentation.  You can nest entity statements as deeply as you like, so, in the example above, we could add another `children:` directive for `OPSO:'sample property'` if we wanted to.
 
-### Automatic nested ontology entities with the `descendants:` directive
+### Automatic entity retrieval with the `descendants:` directive
 
 Using the basic form of the ontology entity statement, along with the `children:` directive, you can specify each property, class, or other entity you'd like to include in your ontology's documentation and the parent/child relationships among them.  A more powerful option, however, is to specify a single entity and tell OntoPilot to automatically include all of its children or descendants.  This is done with the `descendants:` directive.
 
@@ -80,11 +93,13 @@ For example:
 ```
 As you can see, when OntoPilot converts this example to HTML documentation, the results are the same as in the previous example that used the `children:` directive.  The difference, of course, is that OntoPilot automatically figured out which classes to include and how they are related to each other.  For typical ontology designs, the `descendants:` directive makes it possible to document large numbers of entities with only a few lines of docspec code, and it makes it easy to keep the documentation in sync with the state of the ontology.
 
-One final note about using the `descendants:` directive.  Sometimes, you do not want to include *all* descendants of an entity in the documentation.  For example, you might only want to include the direct subclasses of a parent class (i.e., the children) or the direct subclasses and *their* direct subclasses (i.e., the children and grandchildren).  In those cases, instead of saying `descendants: all`, you can say `descendants: 1` or `descendants: 2`.  If `descendants:` is given an integer value, it will determine how many levels of descendant entities to retrieve.  Thus, `descendants: 1` means only retrieve an entity's children; `descendants: 2` means only retrieve an entity's children and grandchildren.  To give a working example:
+Sometimes, you do not want to include *all* descendants of an entity in the documentation.  For example, you might only want to include the direct subclasses of a parent class (i.e., the children) or the direct subclasses and *their* direct subclasses (i.e., the children and grandchildren).  In those cases, instead of saying `descendants: all`, you can say `descendants: 1` or `descendants: 2`.  If `descendants:` is given an integer value, it will determine how many levels of descendant entities to retrieve.  Thus, `descendants: 1` means only retrieve an entity's children; `descendants: 2` means only retrieve an entity's children and grandchildren.  To give a working example:
 ```
 - ID: BFO:'continuant'
   descendants: 1
 ```
+
+One final note about using the `descendants:` directive.  OntoPilot will use the reasoned version of the ontology to calculate parent/child relationships between entities.  OntoPilot works this way because the reasoned version of the ontology will generally be the version most commonly deployed by end users of your ontology.
 
 ## Introduction to Markdown
 
@@ -93,13 +108,14 @@ Everything in a docspec file that is not part of an ontology entity statement is
 Writing Markdown is easy.  Basically, you just write your content, occasionally inserting simple formatting marks.
 
 ### Paragraphs and links
-Paragraphs are nothing more than one or more lines of text.  Separate paragraphs with blank lines.  To emphasize (italicize) text, enclose it in asterisks, e.g. `*emphasized text*`.  To embolden text, enclose it in two asterisks, e.g., `**strongly emphasized text**`.
+Paragraphs are nothing more than one or more lines of text.  Paragraphs are separated with blank lines.  To emphasize (italicize) text, enclose it in asterisks; e.g., `*emphasized text*`.  To embolden text, enclose it in two asterisks; e.g., `**strongly emphasized text**`.
 
 Links are included by putting the link text in square brackets (`[]`) and the link URL in parentheses (`()`); e.g. `[this is the link text](http://this.is.the/link/url)`.
 
 Here is an example of two paragraphs:
 ```
-A paragraph of text.  This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
+A paragraph of text.
+This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
 
 Another paragraph of text with an *emphasized* word.
 ```
@@ -130,7 +146,8 @@ To put all of this together, here is an example that uses all of the formatting 
 # Markdown example
 
 ## Paragraphs
-A paragraph of text.  This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
+A paragraph of text.
+This paragraph includes a link to the [official Markdown documentation](https://daringfireball.net/projects/markdown/).
 
 Another paragraph of text with an *emphasized* word.
 
