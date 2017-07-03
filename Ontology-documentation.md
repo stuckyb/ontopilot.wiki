@@ -60,6 +60,7 @@ or
 All of the above examples are equivalent.  They each tell OntoPilot to retrieve information about the property `OPSO:0000100` from the target ontology and include it in the generated documentation.  For each entity referenced in ontology entity statements, OntoPilot will gather information such as the entity's IRI, label, and text definition, and format all of it in a user-friendly manner.
 
 ### Nesting ontology entity statements with the `children:` directive
+
 Ontology entity statements can be nested so that one or more entities appear as children (e.g., subclasses or subproperties) of another entity in the documentation.  To do this, use the `children:` directive for the parent entity, followed by an indented list of ontology entity statements that should appear as the children of the parent.  For example:
 ```
 - ID: BFO:'continuant'
@@ -68,17 +69,24 @@ Ontology entity statements can be nested so that one or more entities appear as 
 ```
 Click here to see what this example looks like when OntoPilot converts it to HTML documentation.  You can nest entity statements as deeply as you like, so, in the example above, we could add another `children:` directive for `OPSO:'sample property'` if we wanted to.
 
-### Automatic descendants retrieval: the `descendants:` directive
+### Automatic nested ontology entities with the `descendants:` directive
 
-Using the basic form of the ontology entity statement, along with the `children:` directive, you can specify each property, class, or other entity you'd like to include in your ontology's documentation and the parent/child relationships among them.  A more powerful option, however, is to specify a single entity and tell OntoPilot to automatically include all of its children or descendants.  This is done with the `descendants:` directive.  For example:
+Using the basic form of the ontology entity statement, along with the `children:` directive, you can specify each property, class, or other entity you'd like to include in your ontology's documentation and the parent/child relationships among them.  A more powerful option, however, is to specify a single entity and tell OntoPilot to automatically include all of its children or descendants.  This is done with the `descendants:` directive.
+
+For example:
 ```
 - ID: BFO:'continuant'
-  ancestors: all
+  descendants: all
 ```
 As you can see, when OntoPilot converts this example to HTML documentation, the results are the same as in the previous example that used the `children:` directive.  The difference, of course, is that OntoPilot automatically figured out which classes to include and how they are related to each other.  For typical ontology designs, the `descendants:` directive makes it possible to document large numbers of entities with only a few lines of docspec code, and it makes it easy to keep the documentation in sync with the state of the ontology.
 
-One final note about using the `descendants:` directive.  Sometimes, you do not want to include *all* descendants of an entity in the documentation.  For example, you might only want to include the direct subclasses of a parent class (i.e., the children) or the direct subclasses and *their* direct subclasses (i.e., the children and grandchildren).  In those cases, instead of saying `descendants: all`, you can say `descendants: 1` or `descendants: 2`.  If `descendants:` is given an integer value, it will determine how many levels of descendant entities to retrieve.  Thus, `descendants: 1` means only retrieve an entities children; `descendants: 2` means only retrieve an entities children and grandchildren.
+One final note about using the `descendants:` directive.  Sometimes, you do not want to include *all* descendants of an entity in the documentation.  For example, you might only want to include the direct subclasses of a parent class (i.e., the children) or the direct subclasses and *their* direct subclasses (i.e., the children and grandchildren).  In those cases, instead of saying `descendants: all`, you can say `descendants: 1` or `descendants: 2`.  If `descendants:` is given an integer value, it will determine how many levels of descendant entities to retrieve.  Thus, `descendants: 1` means only retrieve an entity's children; `descendants: 2` means only retrieve an entity's children and grandchildren.  To give a working example:
+```
+- ID: BFO:'continuant'
+  descendants: 1
+```
 
 ### Markdown
 
 Everything in a docspec file that is not part of an ontology entity statement is interpreted as Markdown text.  If you are unfamiliar with [Markdown](https://daringfireball.net/projects/markdown/), it is a simple, easy-to-learn, plain text format for writing documents.
+
