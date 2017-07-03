@@ -4,13 +4,16 @@
 
 ### Developing ontologies with OntoPilot
 
-OntoPilot is first and foremost a system for managing the development of ontologies.  The key idea behind OntoPilot is the use of simple, familiar, tabular data formats, such as spreadsheet files or CSV files, to manage the specification and development of an ontology.  Ontology components are described as rows in tabular data files, and these files then become the "source code" for "compiling" the ontology.  This has multiple benefits, including:
+OntoPilot is first and foremost a system for managing the development of ontologies.  OntoPilot can help automate and simplify many of the complex (and sometimes tedious) tasks that are part of ontology development, from building import modules, to defining new entities, to writing documentation.
 
-1. Familiar spreadsheet software, such as LibreOffice Calc and Excel, become tools for writing ontologies.
-2. Ontology development is easily modularized by organizing terms into separate source files.
-3. Anyone with basic spreadsheet skills can contribute to ontology development without investing a great deal of time in learning specialized ontology editing tools or ontology implementation languages.  This makes it much easier for domain experts to directly participate in the process of creating and reviewing an ontology.
+A key idea behind OntoPilot is the use of simple, familiar, tabular data formats, such as spreadsheet files or CSV files, to manage the specification and development of an ontology.  Ontology components are described as rows in tabular data files, and these files then become the "source code" for "compiling" the ontology.  This has multiple benefits, including:
 
-OntoPilot is intended to manage four major tasks in ontology development: 1) importing existing terms from other ontologies; 2) defining new terms in a new ontology; 3) generating release versions of an ontology; and 4) creating documentation for an ontology.  These tasks are controlled by a simple project configuration file and a set of tabular data files that act as the source code for building a new, complete ontology.
+1. Familiar spreadsheet software, such as Microsoft Excel and [LibreOffice Calc](https://www.libreoffice.org/discover/calc/), become tools for writing ontologies.
+2. Ontology development is easily modularized by organizing components into separate source files.
+3. Anyone with basic spreadsheet skills can contribute to ontology development without investing a great deal of time in learning specialized ontology editing tools or ontology implementation languages.  This makes it much easier for domain experts to directly participate in the process of creating, reviewing, and refining an ontology.
+
+OntoPilot is intended to manage four major tasks in ontology development: 1) importing existing terms from other ontologies; 2) defining new terms in a new ontology; 3) generating release versions of an ontology; and 4) creating documentation for an ontology.  Another important feature of OntoPilot is its flexibility: you can, to a large extent, pick and choose the pieces of ontology development that you want OntoPilot to manage and the pieces that you'd like to manage in other ways.  For more about this, read [OntoPilot workflows](wiki/Workflows).
+
 
 ### Data reasoning with OntoPilot
 
@@ -19,7 +22,11 @@ OntoPilot can also be used in data ingest pipelines to "pre-reason" raw source d
 
 ## OntoPilot documentation
 
-This documentation is still incomplete.  Most notably, documentation for using OntoPilot in data ingest pipelines is missing.
+For those who are new to OntoPilot and want an introduction to how it works and what it can do, I recommend reading through the "Guide to developing ontologies with OntoPilot".  Ideally, you would install OntoPilot on your own machine and follow along with the tutorial, but if you are in a hurry, simply browsing the guide should still give you a good sense for how OntoPilot is used for ontology development.
+
+If you are unsure about using OntoPilot for all aspects of ontology development but still interested in using some of its features (e.g., perhaps you'd like to use OntoPilot for managing imports and releases but not for defining new ontology entities), take a look at [OntoPilot workflows](wiki/Workflows).
+
+Finally, note that this documentation is a work in progress and still incomplete.  Most notably, documentation for using OntoPilot in data ingest pipelines is currently missing.
 
 1. Guide to developing ontologies with OntoPilot
     1. [Install OntoPilot](Installation)
@@ -29,5 +36,6 @@ This documentation is still incomplete.  Most notably, documentation for using O
     1. [Build the ontology](wiki/Building-the-ontology)
     1. [Make a release version of the ontology](wiki/Releasing-the-ontology)
     1. [Create documentation for the ontology](wiki/Ontology-documentation)
+1. [OntoPilot workflows](wiki/Workflows)
 1. [Command-line reference](wiki/Command-line-reference)
 
