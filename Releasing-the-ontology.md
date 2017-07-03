@@ -24,7 +24,16 @@ $ ontopilot make rel
 
 ## The components of an ontology release
 
-Let's take a closer look at what OntoPilot packages into an ontology release.
+Let's take a closer look at what OntoPilot packages into an ontology release.  Suppose your ontology is called `demo.owl` and you run the `make release` command on June 10, 2017.  Then, OntoPilot would create the following release files and folders: 
+```
+releases/
+└── 2017-06-10/
+    ├── imports/
+    │   └── ...
+    ├── demo.owl
+    ├── demo-merged.owl
+    └── demo-raw.owl
+```
 
 ## Release options
 
@@ -34,7 +43,7 @@ $ ontopilot make release --release_date 2017-02-24
 ```
 Or, for the same results with less typing:
 ```
-$ ontopilot make rel --r 2017-02-24
+$ ontopilot make rel -r 2017-02-24
 ```
 
 ## Working with a version control system
