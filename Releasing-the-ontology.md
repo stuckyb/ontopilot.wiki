@@ -1,5 +1,12 @@
 # Making an ontology release
 
+1. [Introduction](#introduction)
+1. [Basic instructions](#basic-instructions)
+1. [The components of an ontology release](#the-components-of-an-ontology-release)
+1. [Release options](#release-options)
+1. [Working with a version control system](#working-with-a-version-control-system)
+1. [Onward](#onward)
+
 
 ## Introduction
 
