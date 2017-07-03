@@ -1,17 +1,17 @@
 # Creating documentation for an ontology
 
-    1. [Overview](#overview)
-    1. [The documentation specification file](#the-documentation-specification-file)
-    1. [Ontology entity statements](#ontology-entity-statements)
-       1. [Basic ontology entity statements](#basic-ontology-entity-statements)
-       1. [Nesting ontology entity statements with the children: directive](#nesting-ontology-entity-statements-with-the-children-directive)
-       1. [Automatic entity retrieval with the descendants: directive](#automatic-entity-retrieval-with-the-descendants-directive)
-    1. [Introduction to Markdown](#introduction-to-markdown)
-       1. [Paragraphs and links](#paragraphs-and-links)
-       1. [Headings](#headings)
-       1. [Lists](#lists)
-       1. [Complete example](#complete-example)
-    1. [Generating the documentation](#generating-the-documentation)
+1. [Overview](#overview)
+1. [The documentation specification file](#the-documentation-specification-file)
+1. [Ontology entity statements](#ontology-entity-statements)
+   1. [Basic ontology entity statements](#basic-ontology-entity-statements)
+   1. [Nesting ontology entity statements with the children: directive](#nesting-ontology-entity-statements-with-the-children-directive)
+   1. [Automatic entity retrieval with the descendants: directive](#automatic-entity-retrieval-with-the-descendants-directive)
+1. [Introduction to Markdown](#introduction-to-markdown)
+   1. [Paragraphs and links](#paragraphs-and-links)
+   1. [Headings](#headings)
+   1. [Lists](#lists)
+   1. [Complete example](#complete-example)
+1. [Generating the documentation](#generating-the-documentation)
 
 ## Overview
 
