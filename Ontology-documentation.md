@@ -78,9 +78,9 @@ Ontology entity statements can be nested so that one or more entities appear as 
 ```
 - ID: BFO:'continuant'
   children:
-      - ID: OPSO:'sample property'
+      - ID: OPSO:'sample class'
 ```
-Click here to see what this example looks like when OntoPilot converts it to HTML documentation.  You can nest entity statements as deeply as you like, so, in the example above, we could add another `children:` directive for `OPSO:'sample property'` if we wanted to.
+Click here to see what this example looks like when OntoPilot converts it to HTML documentation.  You can nest entity statements as deeply as you like, so, in the example above, we could add another `children:` directive for `OPSO:'sample class'` if we wanted to.
 
 ### Automatic entity retrieval with the `descendants:` directive
 
@@ -100,6 +100,35 @@ Sometimes, you do not want to include *all* descendants of an entity in the docu
 ```
 
 One final note about using the `descendants:` directive.  OntoPilot will use the reasoned version of the ontology to calculate parent/child relationships between entities.  OntoPilot works this way because the reasoned version of the ontology will generally be the version most commonly deployed by end users of your ontology.
+
+### Filtering ontology entities
+
+By default, the `descendants:` directive will retrieve all descendants of a target entity (up to the specified depth), but this is not always desirable.  OntoPilot provides two directives that can be used to "filter" the entities that are included in an ontology's documentation: `filter_by_label:` and `filter_by_IRI:`.  These directives can be used to limit included entities to those with labels that contain a particular text string, those with IRIs that contain a particular text string, or both.
+
+For example, to only include entities with "sample" in their label:
+```
+- ID: BFO:'continuant'
+  descendants: all
+  filter_by_label: "sample"
+```
+
+or, to only include entities with "OPSO_" in their label:
+```
+- ID: BFO:'continuant'
+  descendants: all
+  filter_by_IRI: "OPSO_"
+```
+
+As already mentioned, the filter directives can also be used together:
+```
+- ID: BFO:'continuant'
+  descendants: all
+  filter_by_label: "sample"
+  filter_by_IRI: "OPSO_"
+```
+
+In the case of default sample project, all three examples above produce the same documentation output.
+
 
 ## Introduction to Markdown
 
