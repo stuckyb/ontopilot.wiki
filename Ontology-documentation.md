@@ -6,6 +6,7 @@
    1. [Basic ontology entity statements](#basic-ontology-entity-statements)
    1. [Nesting ontology entity statements with the children: directive](#nesting-ontology-entity-statements-with-the-children-directive)
    1. [Automatic entity retrieval with the descendants: directive](#automatic-entity-retrieval-with-the-descendants-directive)
+   1. [Filtering ontology entities](#filtering-ontology-entities)
 1. [Introduction to Markdown](#introduction-to-markdown)
    1. [Paragraphs and links](#paragraphs-and-links)
    1. [Headings](#headings)
@@ -134,7 +135,7 @@ In the case of default sample project, all three examples above produce the same
 
 Everything in a docspec file that is not part of an ontology entity statement is interpreted as Markdown text.  If you are unfamiliar with [Markdown](https://daringfireball.net/projects/markdown/), it is a simple, easy-to-learn, plain text format for writing documents.  Here, I will introduce a few basic Markdown features and give pointers to more complete documentation for those who wish to learn more.
 
-Writing Markdown is easy.  Basically, you just write your content, occasionally inserting simple formatting marks.
+If this sounds daunting, fear not: writing in Markdown is easy.  Basically, you just write your content in a text editor, and you occasionally insert simple formatting marks.
 
 ### Paragraphs and links
 Paragraphs are nothing more than one or more lines of text.  Paragraphs are separated with blank lines.  To emphasize (italicize) text, enclose it in asterisks; e.g., `*emphasized text*`.  To embolden text, enclose it in two asterisks; e.g., `**strongly emphasized text**`.
