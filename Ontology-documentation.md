@@ -151,11 +151,11 @@ Another paragraph of text with an *emphasized* word.
 ```
 
 ### Headings
-Headings are distinguished by lines that start with one or more hash marks (`#`).  Top-level headers start with a single `#`, level-two headers start with `##`, and so on.  For example:
+Headings are distinguished by lines that start with one or more hash marks (`#`).  Top-level headings start with a single `#`, level-two headings start with `##`, and so on.  For example:
 ```
-# Top-level header
+# Top-level heading
 
-## Level-two header
+## Level-two heading
 ```
 
 ### Lists
