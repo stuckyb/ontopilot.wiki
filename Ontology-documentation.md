@@ -13,6 +13,8 @@
    1. [Lists](#lists)
    1. [Complete example](#complete-example)
 1. [Generating the documentation](#generating-the-documentation)
+1. [Publishing documentation](#publishing-documentation)
+
 
 ## Overview
 
@@ -196,6 +198,7 @@ And here is what it looks like after OntoPilot converts it to HTML.
 
 That's just about all there is to it.  Markdown includes a few more features and nuances not covered here; see the [official documentation](https://daringfireball.net/projects/markdown/) for more.  OntoPilot's Markdown support is based on the [Python Markdown](https://pythonhosted.org/Markdown/) package; see that package's [official documentation](https://pythonhosted.org/Markdown/siteindex.html) for more details about how it works and a few minor differences from the reference Markdown implementation.
 
+
 ## Generating the documentation
 
 Once you've written a docspec file, generating documentation for your ontology is very easy.  Run
@@ -207,4 +210,14 @@ and OntoPilot will read your docspec file, convert it to documentation in some f
 $ ontopilot make doc
 ```
 
+Assuming you are generating HTML documentation, OntoPilot will generate a file called `ontology_name.html`, where "ontology_name" is your base ontology file name.  To view this file, you can simply open it in your preferred web browser.
+
 If you would like to customize anything about the documentation build process, such as how the documentation files are named, where they are located, or what format to use, you can change the relevant settings in your project's configuration file (called `project.conf` by default).
+
+
+## Publishing documentation
+
+If you choose to generate HTML documentation for your ontology (the default output format), you can of course view the documentation locally by opening the main HTML file in a web browser, but if you want others to be able to use it, you need to decide how to publish it on the Web.  You can host the files on any server that provides basic [HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) support.  However, many users will find it most convenient to simply host their documentation files with the rest of the ontology project's files in an online version control repository, as provided by [GitHub](http://www.github.com/) or [GitLab](http://www.gitlab.com/).
+
+These services do not, by default, serve HTML files in a repository in a format that a web browser will render as normal HTML.  One simple solution is to use an "in between" service, such as [rawgit.com](https://rawgit.com/).  Rawgit.com makes it ridiculously easy to serve HTML files directly from a GitHub repository, and is probably one of the easiest ways to deliver ontology documentation to your end users.
+
