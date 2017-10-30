@@ -5,6 +5,7 @@
  1. [Using git with binary spreadsheet files](#using-git-with-binary-spreadsheet-files)
     1. [Setting up a diff driver for tables2txt](#setting-up-a-diff-driver-for-tables2txt)
     1. [Telling git when to use the diff driver](#telling-git-when-to-use-the-diff-driver)
+    1. [Putting it all together](#putting-it-all-together)
 
 
 ## Introduction
@@ -101,7 +102,9 @@ To do this, simply create a new text file in the root of your git repository, na
 *.xlsx diff=tables2txt
 ```
 
-Now, you can run `git diff` on your binary spreadsheet files and get back useful results just as for CSV files.  Continuing with the example developed above, recall that before, if we ran
+### Putting it all together
+
+Now, you can run `git diff` on your binary spreadsheet files and get back useful results just as for CSV files.  Continuing with the example developed earlier, recall that before, if we ran
 ```
 $ git diff example_classes.xlsx
 ```
