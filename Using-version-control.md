@@ -9,7 +9,7 @@
 
 ## Introduction
 
-When developing ontologies, it is often very useful to keep track of how an ontology changes over time.  For example, you might like to know when a particular feature was added, or you might even want to revert back to an earlier version of the ontology.  If you are working with a team of developers, you might also like to know which developer was responsible for a given change to the ontology.
+When developing ontologies, it is often very useful to keep track of how an ontology changes over time.  For example, you might want to know when a particular feature was added, or you might even want to revert back to an earlier version of the ontology.  If you are working with a team of developers, you might also want to know which developer was responsible for a given change to the ontology.
 
 These are common problems in software development in general, and the usual solution is to manage a project with version control software.  There are [many version control systems available](https://en.wikipedia.org/wiki/List_of_version_control_software), but at their most basic, they all:
 
@@ -35,32 +35,32 @@ For example, suppose you have a source file in Excel format called `example_clas
 |----|---|---------|------|
 |Class|EO:0000001|example class|A meaningless example class|
 
-Now, suppose you commit the file to the git repository and then add another row to the spreadsheet:
+Now, suppose you commit the file to a git repository and then add another row to the spreadsheet:
 
 |Type|ID|Label|Text definition|
 |----|---|---------|------|
 |Class|EO:0000001|example class|A meaningless example class.|
 |Class|EO:0000002|example class 2|A second meaningless example class.|
 
-If you save the spreadsheet file and ask git to show you the differences between the current version of the file and how it looked at the last commit, e.g. with the command
+Then, you could save the spreadsheet file and ask git to show you the differences between the current version of the file and how it looked at the last commit by running the command
 ```
 $ git diff example_classes.xlsx
 ```
 You would get output that looks something like this:
 ```
-diff --git a/src/entities/example_classes.xlsx b/src/entities/example_classes.xlsx
+diff --git a/example_classes.xlsx b/example_classes.xlsx
 index e711964..d87ec0c 100644
-Binary files a/src/entities/example_classes.xlsx and b/src/entities/example_classes.xlsx differ
+Binary files a/example_classes.xlsx and b/example_classes.xlsx differ
 ```
 
 In other words, git is telling you that the two versions are different, but it cannot show you any details about how they differ.  It is important to emphasize that this *does not* affect git's ability to manage the spreadsheet file.  You can still use git to retrieve earlier versions of the spreadsheet and see who commited changes to the spreadsheet, but you can't have git tell you anything about how the *contents* of the spreadsheet have changed over time.
 
 One solution to this problem is to use a plain-text spreadsheet format, such as [comma-separated values (CSV)](https://en.wikipedia.org/wiki/Comma-separated_values), for your OntoPilot source files.  If you repeat the example above but use CSV format instead of Excel format, the output of `git diff example_classes.csv` will look something like this:
 ```
-diff --git a/src/entities/example_classes.csv b/src/entities/example_classes.csv
+diff --git a/example_classes.csv b/example_classes.csv
 index c073a13..ea7f1d4 100644
---- a/src/entities/example_classes.csv
-+++ b/src/entities/example_classes.csv
+--- a/example_classes.csv
++++ b/example_classes.csv
 @@ -1,2 +1,3 @@
  Type,ID,Label,Text definition
  Class,EO:0000001,example class,A meaningless example class.
@@ -81,7 +81,7 @@ The first step is to set up a so-called diff "driver" for git to use that points
 ```
 $ git config diff.tables2txt.textconv tables2txt
 ```
-The above command assumes that `tables2txt` is in your path.  If not, you will need to provide the full path to the `tables2txt` executable, so the command will look something like this:
+The above command assumes that `tables2txt` is in your path.  If not, you will need to provide the full path to the `tables2txt` executable, and the command would look something like this:
 ```
 $ git config diff.tables2txt.textconv /path/to/ontopilot/bin/tables2txt
 ```
@@ -107,10 +107,10 @@ $ git diff example_classes.xlsx
 ```
 git simply told us that the "binary files differ" but couldn't tell us anything about *how* they were different.  After setting up the diff driver and .gitattributes file, we can run the same command again and git will now produce output that looks something like this:
 ```
-diff --git a/src/entities/example_classes.xlsx b/src/entities/example_classes.xlsx
+diff --git a/example_classes.xlsx b/example_classes.xlsx
 index e711964..d87ec0c 100644
---- a/src/entities/example_classes.xlsx
-+++ b/src/entities/example_classes.xlsx
+--- a/example_classes.xlsx
++++ b/example_classes.xlsx
 @@ -1,2 +1,3 @@
  Table: Example classes
  type,id,label,text definition
@@ -119,4 +119,4 @@ index e711964..d87ec0c 100644
 ```
 Just as with files in CSV format, we can now see exactly how the spreadsheet file changed from one version to the next.
 
-This solution is not perfect.  The biggest drawback is that it only compares the *values* of spreadsheet cells, which means that changes to formats or formulas will not be reported.  Please note that if the cell formats or formulas in a file change, git *will* detect that the file changed and manage it as expected.  You simply will not be able to see these changes when you run the `git diff` command.  In practice, though, this limitation isn't really too much of a problem.  Most changes to source files that you are likely to care about will involve changes of cell values, and for those cases, the solution presented here works reasonably well.
+This solution is not perfect, of course.  The biggest drawback is that it only compares the *values* of spreadsheet cells, which means that changes to formats or formulas will not be reported.  Please note that if the cell formats or formulas in a file change, git *will* detect that the file changed and manage it as expected.  You simply will not be able to see these changes when you run the `git diff` command.  In practice, though, this limitation isn't really too much of a problem.  Most changes to source files that you are likely to care about will involve changes of cell values, and for those cases, the solution presented here works reasonably well.
