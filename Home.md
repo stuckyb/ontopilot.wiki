@@ -43,5 +43,6 @@ Finally, note that this documentation is a work in progress and still incomplete
     1. [Make a release version of the ontology](wiki/Releasing-the-ontology)
     1. [Create documentation for the ontology](wiki/Ontology-documentation)
 1. [OntoPilot workflows](wiki/Workflows)
+1. [Using OntoPilot with version control software](wiki/Using-version-control)
 1. [Command-line reference](wiki/Command-line-reference)
 
