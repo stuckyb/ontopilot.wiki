@@ -6,6 +6,7 @@
     1. [Setting up a diff driver for tables2txt](#setting-up-a-diff-driver-for-tables2txt)
     1. [Telling git when to use the diff driver](#telling-git-when-to-use-the-diff-driver)
     1. [Putting it all together](#putting-it-all-together)
+ 1. [Improving performance](#improving-performance)
 
 
 ## Introduction
@@ -54,7 +55,7 @@ index e711964..d87ec0c 100644
 Binary files a/example_classes.xlsx and b/example_classes.xlsx differ
 ```
 
-In other words, git is telling you that the two versions are different, but it cannot show you any details about how they differ.  It is important to emphasize that this *does not* affect git's ability to manage the spreadsheet file.  You can still use git to retrieve earlier versions of the spreadsheet and see who commited changes to the spreadsheet, but you can't have git tell you anything about how the *contents* of the spreadsheet have changed over time.
+In other words, git is telling you that the two versions are different (see the last line of the output), but it cannot show you any details about how they differ.  It is important to emphasize that this *does not* affect git's ability to manage the spreadsheet file.  You can still use git to retrieve earlier versions of the spreadsheet and see who commited changes to the spreadsheet, but you can't have git tell you anything about how the *contents* of the spreadsheet have changed over time.
 
 One solution to this problem is to use a plain-text spreadsheet format, such as [comma-separated values (CSV)](https://en.wikipedia.org/wiki/Comma-separated_values), for your OntoPilot source files.  If you repeat the example above but use CSV format instead of Excel format, the output of `git diff example_classes.csv` will look something like this:
 ```
@@ -68,7 +69,7 @@ index c073a13..ea7f1d4 100644
 +Class,EO:0000002,example class 2,A second meaningless example class.
 ```
 
-This is exactly what we want.  Git is showing us that the most recent version of the file has one new line (i.e., one new table row, the line marked with a `+` at the beginning), and git is also showing us the contents of the new row and where it is located in the file.  CSV files are supported by all spreadsheet programs, and for many projects, this solution might be all you need.
+This is exactly what we want.  Git is showing us that the most recent version of the file has one new line (i.e., one new table row, the last line marked with a `+` at the beginning), and git is also showing us the contents of the new row and where it is located in the file.  CSV files are supported by all spreadsheet programs, and for many projects, this solution might be all you need.
 
 CSV files do have some drawbacks, however.  For ontology development, the two most serious drawbacks are that they do not support any sort of text or cell formatting, and they do not support formulas.  Formatting can be extremely useful for making source spreadsheets easier for humans to read, and formulas are useful for implementing ontology design patterns, where all rows in a source spreadsheet follow a basic template and spreadsheet formulas are used to "fill in the blanks".  For these features, you need to use full-fledged, binary spreadsheet formats which, as we've already seen, do not work so nicely with git.  This is not the end of the story, though, and the next section discusses how to improve this situation.
 
@@ -123,3 +124,23 @@ index e711964..d87ec0c 100644
 Just as with files in CSV format, we can now see exactly how the spreadsheet file changed from one version to the next.
 
 This solution is not perfect, of course.  The biggest drawback is that it only compares the *values* of spreadsheet cells, which means that changes to formats or formulas will not be reported.  Please note that if the cell formats or formulas in a file change, git *will* detect that the file changed and manage it as expected.  You simply will not be able to see these changes when you run the `git diff` command.  In practice, though, this limitation isn't really too much of a problem.  Most changes to source files that you are likely to care about will involve changes of cell values, and for those cases, the solution presented here works reasonably well.
+
+
+## Improving performance
+
+One minor downside of using the `tables2txt` diff driver is that generating diffs of spreadsheet files is relatively slow because of script start-up times.  For occasional change comparisons, this isn't a big problem, but if you want to look at a large number of comparisons (e.g., by running `git log -p`), it can be annoying.  You can improve performance by telling git to cache the results of running the `textconv` filter.  To do this, run
+```
+$ git config diff.tables2txt.cachetextconv true
+```
+If you want to enable caching globally, add the `--global` flag:
+```
+$ git config --global diff.tables2txt.cachetextconv true
+```
+
+Now, the next time you run `git diff` on a binary spreadsheet file, git will cache the results of reading the file using `tables2txt`.  Thereafter, if git needs to access the `tables2txt` output for the file, the output will be read from the cache and available almost instantly.  In my testing, caching was able, in some cases, to reduce `git diff` run times from more than 10 seconds to less than a hundredth of a second.
+
+The cached output is stored as part of a project's git repository in the `.git` folder.  If for any reason you'd like to clear the cache, you can run
+```
+$ git update-ref -d refs/notes/textconv/tables2txt
+```
+
