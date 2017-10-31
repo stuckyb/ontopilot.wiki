@@ -139,7 +139,7 @@ $ git config --global diff.tables2txt.cachetextconv true
 
 Now, the next time you run `git diff` on a binary spreadsheet file, git will cache the results of reading the file using `tables2txt`.  Thereafter, if git needs to access the `tables2txt` output for the file, the output will be read from the cache and available almost instantly.  In my testing, caching was able, in some cases, to reduce `git diff` run times from more than 10 seconds to less than a hundredth of a second.
 
-The cached output is stored as part of a project's git repository in the `.git` folder.  If for any reason you'd like to clear the cache, you can run
+The cached output is stored as part of a project's git repository in the `.git` folder.  If for any reason you'd like to clear the cache, you can run:
 ```
 $ git update-ref -d refs/notes/textconv/tables2txt
 ```
